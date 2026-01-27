@@ -4,35 +4,19 @@
     "Abdi",
     "Abiot",
     "Abdihope",
-    "Addis",
-    "Ababa",
-    "Ethiopia",
     "Wireframing",
     "Framer",
     "Vite",
     "Tailwind",
     "jsx",
     "tsx",
-    "fullstack",
-    "backend",
-    "frontend",
-    "tailwindcss",
-    "framer-motion",
-    "vitejs",
-    "react-icons",
-    "typescript",
-    "javascript",
-    "mongodb",
-    "postgresql",
-    "expressjs",
-    "nodejs"
+    "autoprefixer",
+    
   ],
   "ignorePaths": [
     "node_modules",
     "dist",
     "build",
-    ".git",
-    "*.log",
-    "*.lock"
+    ".git"
   ]
 }

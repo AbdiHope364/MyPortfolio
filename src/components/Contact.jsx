@@ -21,32 +21,32 @@ const Contact = () => {
     {
       type: 'email',
       label: 'Email',
-      value: 'hello@abdiabiot.dev',
+      value: 'abdihope24@gmail.com',
       icon: <FiMail className="text-lg" />,
       color: 'blue',
       description: 'Usually respond within 24 hours',
       actionLabel: 'Send Email',
-      actionLink: 'mailto:hello@abdiabiot.dev'
+      actionLink: 'mailto:abdihope24@gmail.com'
     },
     {
       type: 'phone',
       label: 'Phone',
-      value: '+251 9XX XXX XXX',
+      value: '+251 907571527',
       icon: <FiPhone className="text-lg" />,
       color: 'green',
       description: 'Available Mon-Fri, 9AM-6PM',
       actionLabel: 'Call Now',
-      actionLink: 'tel:+2519XXXXXX'
+      actionLink: 'tel:+251907571527'
     },
     {
       type: 'location',
       label: 'Location',
-      value: 'Addis Ababa, Ethiopia',
+      value: 'Dire Dawa, Ethiopia',
       icon: <FiMapPin className="text-lg" />,
       color: 'purple',
       description: 'Open to remote & onsite opportunities',
       actionLabel: 'View on Map',
-      actionLink: 'https://maps.google.com/?q=Addis+Ababa+Ethiopia'
+      actionLink: 'https://maps.google.com/?q=Dire+Dawa+Ethiopia'
     },
     {
       type: 'availability',

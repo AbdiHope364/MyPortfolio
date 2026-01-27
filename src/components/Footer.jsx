@@ -46,11 +46,11 @@ const Footer = () => {
     {
       platform: 'Email',
       icon: <FiMail />,
-      href: 'mailto:hello@abdiabiot.dev',
+      href: 'mailto:abdihope24@gmail.com',
       color: 'hover:text-red-400',
       bgColor: 'hover:bg-red-900/20',
       label: 'Send me an email',
-      username: 'hello@abdiabiot.dev'
+      username: 'abdihope24@gmail.com'
     },
   ];
 

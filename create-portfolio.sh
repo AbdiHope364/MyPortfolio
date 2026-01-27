@@ -7,7 +7,7 @@ cd ~/Desktop/PersonalPortfolio
 
 # Install dependencies
 echo "Installing dependencies..."
-npm install -D tailwindcss postcss autoprefixer
+npm install -D tailwindcss postcss 
 npx tailwindcss init -p
 npm install framer-motion react-icons react-intersection-observer
 npm install -D @types/react @types/react-dom
