@@ -62,14 +62,14 @@ const Hero = () => {
     }
   ];
 
-  // Floating elements with hover effects
+  // Floating elements with hover effects - UPDATED POSITIONS
   const floatingElements = [
     { 
       icon: <FiStar />, 
       delay: 0, 
       size: 'w-8 h-8', 
       color: 'text-yellow-400', 
-      position: 'top-0 right-0',
+      position: 'top-10 right-4',
       tooltip: "Featured Projects",
       popup: "Check out my featured projects!"
     },
@@ -78,7 +78,7 @@ const Hero = () => {
       delay: 0.3, 
       size: 'w-10 h-10', 
       color: 'text-blue-400', 
-      position: 'bottom-0 left-0',
+      position: 'bottom-24 left-4',
       tooltip: "Clean Code",
       popup: "I write maintainable and scalable code"
     },
@@ -87,7 +87,7 @@ const Hero = () => {
       delay: 0.6, 
       size: 'w-9 h-9', 
       color: 'text-purple-400', 
-      position: 'top-1/4 left-0',
+      position: 'top-1/3 left-8',
       tooltip: "Fast Delivery",
       popup: "Quick project turnaround time"
     },
@@ -96,7 +96,7 @@ const Hero = () => {
       delay: 0.9, 
       size: 'w-12 h-12', 
       color: 'text-orange-400', 
-      position: 'bottom-1/4 right-0',
+      position: 'bottom-16 right-8',
       tooltip: "Innovation",
       popup: "Always learning new technologies"
     },
@@ -136,7 +136,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-12 md:py-16 lg:py-20 overflow-hidden relative">
+    <section id="home" className="min-h-screen flex items-center px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-8 md:py-12 lg:py-16 overflow-hidden relative">
       {/* Background gradient effects */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
@@ -151,13 +151,13 @@ const Hero = () => {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 xl:gap-16 items-center relative z-10">
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-10 xl:gap-12 items-center relative z-10">
         {/* Left Side - Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="space-y-4 md:space-y-6 lg:space-y-8 order-2 lg:order-1 text-center lg:text-left"
+          className="space-y-3 md:space-y-4 lg:space-y-6 order-2 lg:order-1 text-center lg:text-left mt-8 lg:mt-0"
         >
           {/* Greeting with interactive hover */}
           <motion.div
@@ -198,12 +198,12 @@ const Hero = () => {
           </motion.div>
           
           {/* Name with typing effect */}
-          <div className="space-y-2">
+          <div className="space-y-1">
             <motion.h1 
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight"
+              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight"
             >
               <span className="text-white">Abdi </span>
               <motion.span 
@@ -284,7 +284,7 @@ const Hero = () => {
             transition={{ delay: 0.4 }}
             className="relative group"
           >
-            <p className="text-gray-400 text-sm sm:text-base md:text-lg lg:text-xl max-w-md lg:max-w-lg mx-auto lg:mx-0 leading-relaxed md:leading-loose">
+            <p className="text-gray-400 text-sm sm:text-base md:text-lg max-w-md lg:max-w-lg mx-auto lg:mx-0 leading-relaxed md:leading-loose">
               Building 
               <span className="relative inline-block mx-1">
                 <motion.span
@@ -318,7 +318,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="flex flex-col xs:flex-row gap-3 sm:gap-4 md:gap-6 pt-4 sm:pt-6 justify-center lg:justify-start"
+            className="flex flex-col xs:flex-row gap-3 sm:gap-4 pt-4 sm:pt-6 justify-center lg:justify-start"
           >
             <motion.button
               whileHover={{ 
@@ -327,7 +327,7 @@ const Hero = () => {
                 boxShadow: "0 10px 25px -5px rgba(59, 130, 246, 0.5)"
               }}
               whileTap={{ scale: 0.98 }}
-              className="relative px-5 sm:px-6 md:px-8 py-3 sm:py-3.5 md:py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg text-sm sm:text-base md:text-lg font-medium flex items-center justify-center gap-2 overflow-hidden group"
+              className="relative px-5 sm:px-6 md:px-8 py-3 sm:py-3.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg text-sm sm:text-base font-medium flex items-center justify-center gap-2 overflow-hidden group"
               onClick={(e) => {
                 const button = e.currentTarget;
                 const ripple = document.createElement('span');
@@ -359,7 +359,7 @@ const Hero = () => {
               }}
             >
               <span className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-              <FiMail className="text-base sm:text-lg md:text-xl relative z-10 group-hover:scale-110 transition-transform" />
+              <FiMail className="text-base sm:text-lg relative z-10 group-hover:scale-110 transition-transform" />
               <span className="relative z-10">Contact Me</span>
               <span className="absolute right-3 opacity-0 group-hover:opacity-100 transition-opacity">
                 <FiExternalLink className="text-sm" />
@@ -373,7 +373,7 @@ const Hero = () => {
                 boxShadow: "0 10px 25px -5px rgba(75, 85, 99, 0.5)"
               }}
               whileTap={{ scale: 0.98 }}
-              className="relative px-5 sm:px-6 md:px-8 py-3 sm:py-3.5 md:py-4 bg-gray-800/50 backdrop-blur-sm text-white rounded-lg text-sm sm:text-base md:text-lg font-medium flex items-center justify-center gap-2 border border-gray-700/50 overflow-hidden group"
+              className="relative px-5 sm:px-6 md:px-8 py-3 sm:py-3.5 bg-gray-800/50 backdrop-blur-sm text-white rounded-lg text-sm sm:text-base font-medium flex items-center justify-center gap-2 border border-gray-700/50 overflow-hidden group"
               onClick={() => {
                 // Simulate download
                 const link = document.createElement('a');
@@ -389,7 +389,7 @@ const Hero = () => {
               }}
             >
               <span className="absolute inset-0 bg-gray-700/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-              <FiDownload className="text-base sm:text-lg md:text-xl relative z-10 group-hover:animate-bounce" />
+              <FiDownload className="text-base sm:text-lg relative z-10 group-hover:animate-bounce" />
               <span className="relative z-10">Download CV</span>
               <span className="absolute -top-2 -right-2 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity">
                 ✓
@@ -402,7 +402,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="grid grid-cols-3 gap-3 sm:gap-4 md:gap-6 pt-6 sm:pt-8 md:pt-10"
+            className="grid grid-cols-3 gap-3 sm:gap-4 pt-6 sm:pt-8"
           >
             {stats.map((stat, index) => (
               <motion.div
@@ -417,7 +417,7 @@ const Hero = () => {
                 }}
                 onMouseEnter={() => handleStatHover(index)}
                 onMouseLeave={handleStatLeave}
-                className="relative text-center p-3 sm:p-4 md:p-5 bg-gray-800/30 backdrop-blur-sm rounded-xl border border-gray-700/50 hover:border-primary/30 transition-all duration-300 cursor-help group"
+                className="relative text-center p-3 sm:p-4 bg-gray-800/30 backdrop-blur-sm rounded-xl border border-gray-700/50 hover:border-primary/30 transition-all duration-300 cursor-help group"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl"></div>
                 
@@ -425,11 +425,11 @@ const Hero = () => {
                   {stat.icon}
                 </div>
                 
-                <div className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
+                <div className={`text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
                   {stat.value}
                 </div>
                 
-                <div className="text-xs sm:text-sm md:text-base text-gray-400 mt-1 sm:mt-2">
+                <div className="text-xs sm:text-sm text-gray-400 mt-1 sm:mt-2">
                   {stat.label}
                 </div>
                 
@@ -490,20 +490,20 @@ const Hero = () => {
           </motion.div>
         </motion.div>
 
-        {/* Right Side - Enhanced Profile Image */}
+        {/* Right Side - Enhanced Profile Image - MOVED HIGHER */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="relative flex justify-center order-1 lg:order-2"
+          className="relative flex justify-center order-1 lg:order-2 mt-4 lg:-mt-12"
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
         >
           <div className="relative">
-            {/* Main Image Container */}
-            <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem]">
+            {/* Main Image Container - Reduced Size */}
+            <div className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 xl:w-96 xl:h-96">
               
-              {/* Floating Elements with Tooltips */}
+              {/* Floating Elements with Tooltips - Adjusted positions */}
               {floatingElements.map((element, index) => (
                 <motion.div
                   key={index}
@@ -511,8 +511,8 @@ const Hero = () => {
                   animate={{ 
                     opacity: 1, 
                     scale: 1,
-                    y: [0, -20, 0],
-                    x: [0, 10, 0]
+                    y: [0, -15, 0],
+                    x: [0, 8, 0]
                   }}
                   transition={{ 
                     opacity: { duration: 0.5, delay: element.delay },
@@ -570,7 +570,7 @@ const Hero = () => {
                 }}
               >
                 <motion.img
-                  src="/public/Hope.jpg"
+                  src="/Hope.jpg"
                   alt="Abdi Abiot"
                   className="w-full h-full object-cover rounded-full"
                   animate={{ 
@@ -616,8 +616,8 @@ const Hero = () => {
                     scale: { duration: 0.3 }
                   }}
                   style={{ 
-                    borderWidth: `${2 + i * 1}px`,
-                    padding: `${10 + i * 5}px`
+                    borderWidth: `${1.5 + i * 0.8}px`,
+                    padding: `${8 + i * 4}px`
                   }}
                   className={`absolute inset-0 rounded-full border-dashed ${
                     i === 0 ? 'border-blue-400/40' : 
@@ -628,11 +628,11 @@ const Hero = () => {
               ))}
             </div>
             
-            {/* Availability Badge */}
+            {/* Availability Badge - Moved up */}
             <motion.div
               animate={{ 
                 scale: [1, 1.1, 1],
-                boxShadow: ["0 0 0 0 rgba(34, 197, 94, 0)", "0 0 0 10px rgba(34, 197, 94, 0.1)", "0 0 0 0 rgba(34, 197, 94, 0)"]
+                boxShadow: ["0 0 0 0 rgba(34, 197, 94, 0)", "0 0 0 8px rgba(34, 197, 94, 0.1)", "0 0 0 0 rgba(34, 197, 94, 0)"]
               }}
               transition={{ 
                 scale: { duration: 2, repeat: Infinity },
@@ -666,13 +666,13 @@ const Hero = () => {
         )}
       </AnimatePresence>
 
-      {/* Scroll Indicator */}
+      {/* Scroll Indicator - Moved higher */}
       <motion.div
-        animate={{ y: [0, 10, 0] }}
+        animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Infinity, duration: 2 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden lg:block"
+        className="absolute bottom-6 left-1/2 transform -translate-x-1/2 hidden lg:block"
       >
-        <div className="flex flex-col items-center space-y-2 cursor-pointer group"
+        <div className="flex flex-col items-center space-y-1 cursor-pointer group"
              onClick={() => {
                const aboutSection = document.getElementById('about');
                if (aboutSection) {
@@ -680,12 +680,12 @@ const Hero = () => {
                }
              }}
         >
-          <span className="text-gray-400 text-sm group-hover:text-white transition-colors">Scroll to explore</span>
-          <div className="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center group-hover:border-white transition-colors">
+          <span className="text-gray-400 text-xs group-hover:text-white transition-colors">Scroll to explore</span>
+          <div className="w-5 h-8 border border-gray-400 rounded-full flex justify-center group-hover:border-white transition-colors">
             <motion.div
-              animate={{ y: [0, 12, 0] }}
+              animate={{ y: [0, 8, 0] }}
               transition={{ repeat: Infinity, duration: 1.5 }}
-              className="w-1 h-3 bg-gray-400 rounded-full mt-2 group-hover:bg-white transition-colors"
+              className="w-1 h-2 bg-gray-400 rounded-full mt-1 group-hover:bg-white transition-colors"
             />
           </div>
         </div>

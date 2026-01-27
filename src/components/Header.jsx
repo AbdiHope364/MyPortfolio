@@ -99,7 +99,13 @@ const Header = () => {
               transition={{ duration: 0.5 }}
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center cursor-pointer"
             >
-              <span className="font-bold text-white text-sm">AA</span>
+              <span className="font-bold text-white text-sm">
+              <img 
+                src="/Hope.jpg" 
+                alt="Abdi Hope" 
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover"
+              />
+            </span>
             </motion.div>
             <span className="font-bold text-lg sm:text-xl bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
               Abdi Abiot

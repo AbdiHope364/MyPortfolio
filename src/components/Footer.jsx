@@ -198,7 +198,13 @@ const Footer = () => {
                 data-id="logo"
                 aria-label="Scroll to top"
               >
-                <span className="font-bold text-white text-lg">AA</span>
+                <span className="font-bold text-white text-sm">
+              <img 
+                src="/Hope.jpg" 
+                alt="Abdi Hope" 
+                className="w-15 h-15 sm:w-12 sm:h-12 rounded-full object-cover"
+              />
+            </span>
               </motion.div>
               <div>
                 <h3 className="text-xl font-bold">Abdi Abiot</h3>
