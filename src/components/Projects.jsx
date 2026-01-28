@@ -1,660 +1,408 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiExternalLink, FiGithub, FiStar, FiEye, FiCode, FiLayers, FiZap, FiFilter, FiChevronRight, FiPlay, FiPause, FiMaximize2, FiMinimize2 } from 'react-icons/fi';
-import { useState, useEffect, useRef } from 'react';
+import { FiExternalLink, FiGithub, FiStar, FiChevronRight, FiTrendingUp } from 'react-icons/fi';
+import { useState } from 'react';
 
 const Projects = () => {
   const [activeProject, setActiveProject] = useState(null);
-  const [hoveredProject, setHoveredProject] = useState(null);
-  const [focusedElement, setFocusedElement] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [activeImage, setActiveImage] = useState(null);
-  const containerRef = useRef(null);
-
-  // Auto-rotate projects
-  useEffect(() => {
-    if (!isPlaying || !containerRef.current) return;
-
-    const interval = setInterval(() => {
-      setActiveProject(prev => {
-        if (prev === null) return 0;
-        return (prev + 1) % projects.length;
-      });
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [isPlaying]);
-
-  const categories = ['all', 'web', 'mobile', 'fullstack', 'ai'];
 
   const projects = [
     {
       id: 1,
-      title: 'E-Commerce Store',
-      description: 'Online shopping platform with payment processing',
-      detailedDescription: 'A full-featured e-commerce platform with user authentication, product management, shopping cart, and Stripe payment integration. Includes admin dashboard for inventory management.',
-      tech: ['React', 'Node.js', 'MongoDB', 'Stripe', 'Redux'],
-      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      title: 'E-Commerce Platform',
+      description: 'Shopping platform with payment processing',
+      tech: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
       github: '#',
       live: '#',
       category: 'web',
       year: '2023',
-      status: 'completed',
-      features: ['User Authentication', 'Payment Processing', 'Admin Dashboard', 'Product Reviews', 'Order Tracking'],
-      stats: { users: '5k+', revenue: '$50k+', rating: '4.8' },
+      impact: 'Increased conversion by 40%',
+      metrics: { revenue: '$50k+', users: '5k+' },
       color: 'from-blue-500 to-cyan-500',
-      accentColor: 'bg-blue-500',
-      icon: '🛒'
+      achievements: [
+        'Scalable for 10k+ daily users',
+        'Reduced loading time by 60%',
+        'Secure payment processing'
+      ]
     },
     {
       id: 2,
-      title: 'Task Manager',
-      description: 'Productivity app with real-time collaboration',
-      detailedDescription: 'A collaborative task management application with real-time updates, team workspaces, file attachments, and deadline tracking. Built with Next.js and WebSockets.',
-      tech: ['Next.js', 'TypeScript', 'Tailwind', 'Socket.io', 'PostgreSQL'],
-      image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      github: '#',
-      live: '#',
-      category: 'web',
-      year: '2024',
-      status: 'live',
-      features: ['Real-time Updates', 'Team Collaboration', 'File Attachments', 'Calendar View', 'Progress Tracking'],
-      stats: { teams: '200+', tasks: '10k+', rating: '4.9' },
-      color: 'from-purple-500 to-pink-500',
-      accentColor: 'bg-purple-500',
-      icon: '📋'
-    },
-    {
-      id: 3,
-      title: 'AI Content Tool',
-      description: 'AI-powered content generation platform',
-      detailedDescription: 'Advanced AI content generation platform using GPT-4 with features like content optimization, plagiarism checking, tone analysis, and multi-language support.',
-      tech: ['React', 'OpenAI', 'Express', 'Redis', 'AWS'],
-      image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      title: 'AI Content Generator',
+      description: 'GPT-4 for content creation',
+      tech: ['React', 'OpenAI', 'Express', 'AWS'],
+      image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
       github: '#',
       live: '#',
       category: 'ai',
       year: '2024',
-      status: 'beta',
-      features: ['AI Writing', 'Content Optimization', 'Plagiarism Check', 'Tone Analysis', 'Multi-language'],
-      stats: { users: '2k+', content: '50k+', rating: '4.7' },
+      impact: 'Reduced creation time by 70%',
+      metrics: { users: '2k+', content: '50k+' },
       color: 'from-green-500 to-emerald-500',
-      accentColor: 'bg-green-500',
-      icon: '🤖'
+      achievements: [
+        'Multi-language generation',
+        'Real-time plagiarism checking',
+        'Brand tone analysis'
+      ]
     },
     {
-      id: 4,
-      title: 'Fitness Tracker',
-      description: 'Mobile app for workout tracking and planning',
-      detailedDescription: 'Cross-platform fitness tracking application with workout plans, progress analytics, social features, and integration with wearables.',
-      tech: ['React Native', 'Firebase', 'GraphQL', 'Apple Health', 'Google Fit'],
-      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      id: 3,
+      title: 'Fitness Tracker App',
+      description: 'Mobile app for workout tracking',
+      tech: ['React Native', 'Firebase', 'GraphQL'],
+      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
       github: '#',
       live: '#',
       category: 'mobile',
       year: '2023',
-      status: 'completed',
-      features: ['Workout Plans', 'Progress Tracking', 'Social Feed', 'Wearable Sync', 'Nutrition Log'],
-      stats: { downloads: '10k+', workouts: '100k+', rating: '4.8' },
+      impact: '10k+ downloads, 4.8 rating',
+      metrics: { downloads: '10k+', workouts: '100k+' },
       color: 'from-orange-500 to-red-500',
-      accentColor: 'bg-orange-500',
-      icon: '💪'
+      achievements: [
+        'Cross-platform compatibility',
+        'Wearable integration',
+        'Social sharing features'
+      ]
     },
     {
-      id: 5,
-      title: 'Travel Planner',
-      description: 'Intelligent travel itinerary generator',
-      detailedDescription: 'AI-powered travel planning platform that creates personalized itineraries based on preferences, budget, and interests with real-time flight and hotel data.',
-      tech: ['Vue.js', 'Python', 'Django', 'Google Maps', 'Weather API'],
-      image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      github: '#',
-      live: '#',
-      category: 'fullstack',
-      year: '2023',
-      status: 'live',
-      features: ['AI Itineraries', 'Real-time Prices', 'Weather Integration', 'Local Guides', 'Trip Sharing'],
-      stats: { trips: '5k+', countries: '50+', rating: '4.9' },
-      color: 'from-indigo-500 to-blue-500',
-      accentColor: 'bg-indigo-500',
-      icon: '✈️'
-    },
-    {
-      id: 6,
+      id: 4,
       title: 'Crypto Dashboard',
-      description: 'Real-time cryptocurrency portfolio tracker',
-      detailedDescription: 'Comprehensive cryptocurrency dashboard with real-time market data, portfolio tracking, price alerts, and trading insights.',
-      tech: ['React', 'WebSocket', 'Chart.js', 'Binance API', 'JWT'],
-      image: 'https://images.unsplash.com/photo-1620336655055-bd87c7d1d81a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      description: 'Real-time portfolio tracker',
+      tech: ['React', 'WebSocket', 'Chart.js'],
+      image: 'https://images.unsplash.com/photo-1620336655055-bd87c7d1d81a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
       github: '#',
       live: '#',
       category: 'web',
       year: '2024',
-      status: 'live',
-      features: ['Real-time Data', 'Portfolio Tracking', 'Price Alerts', 'Market Analysis', 'Multi-exchange'],
-      stats: { users: '15k+', assets: '100+', rating: '4.6' },
+      impact: '15k+ active users',
+      metrics: { users: '15k+', assets: '100+' },
       color: 'from-yellow-500 to-orange-500',
-      accentColor: 'bg-yellow-500',
-      icon: '💰'
+      achievements: [
+        'Real-time price updates',
+        'Portfolio analytics',
+        'Multi-exchange integration'
+      ]
     },
+    {
+      id: 5,
+      title: 'Travel Planner AI',
+      description: 'Intelligent itinerary generator',
+      tech: ['Vue.js', 'Python', 'Django'],
+      image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      github: '#',
+      live: '#',
+      category: 'ai',
+      year: '2023',
+      impact: '5k+ personalized trips',
+      metrics: { trips: '5k+', countries: '50+' },
+      color: 'from-purple-500 to-pink-500',
+      achievements: [
+        'AI itinerary generation',
+        'Real-time flight/hotel data',
+        'Weather integration'
+      ]
+    },
+    {
+      id: 6,
+      title: 'Task Management',
+      description: 'Team collaboration platform',
+      tech: ['Next.js', 'TypeScript', 'Tailwind'],
+      image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      github: '#',
+      live: '#',
+      category: 'web',
+      year: '2024',
+      impact: '200+ teams onboarded',
+      metrics: { teams: '200+', tasks: '10k+' },
+      color: 'from-indigo-500 to-blue-500',
+      achievements: [
+        'Real-time collaboration',
+        'File attachment support',
+        'Calendar integration'
+      ]
+    },
+    {
+      id: 7,
+      title: 'Healthcare Portal',
+      description: 'Patient management system',
+      tech: ['React', 'Node.js', 'PostgreSQL'],
+      image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      github: '#',
+      live: '#',
+      category: 'web',
+      year: '2023',
+      impact: 'HIPAA compliant solution',
+      metrics: { clinics: '20+', patients: '50k+' },
+      color: 'from-teal-500 to-cyan-500',
+      achievements: [
+        'HIPAA compliant architecture',
+        'Secure patient data',
+        'Appointment scheduling'
+      ]
+    },
+    {
+      id: 8,
+      title: 'E-Learning Platform',
+      description: 'Online course marketplace',
+      tech: ['React', 'Express', 'MongoDB', 'Stripe'],
+      image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      github: '#',
+      live: '#',
+      category: 'web',
+      year: '2024',
+      impact: '30k+ course enrollments',
+      metrics: { courses: '500+', students: '30k+' },
+      color: 'from-red-500 to-pink-500',
+      achievements: [
+        'Video streaming platform',
+        'Progress tracking',
+        'Instructor payouts'
+      ]
+    }
   ];
 
+  const categories = ['all', 'web', 'mobile', 'ai'];
   const filteredProjects = selectedCategory === 'all' 
     ? projects 
     : projects.filter(project => project.category === selectedCategory);
 
   const stats = [
-    { label: 'Projects', value: '50+', icon: '🚀' },
-    { label: 'Happy Clients', value: '30+', icon: '😊' },
-    { label: 'Years Experience', value: '5+', icon: '⏳' },
-    { label: 'Tech Stack', value: '20+', icon: '🧩' },
+    { label: 'Projects', value: '50+', desc: 'Completed' },
+    { label: 'Revenue Impact', value: '$200k+', desc: 'Generated' },
+    { label: 'User Growth', value: '40% avg', desc: 'Increase' },
   ];
 
-  const handleFocus = (id) => {
-    setFocusedElement(id);
-  };
-
-  const handleBlur = () => {
-    setTimeout(() => {
-      if (!document.activeElement?.closest('[data-interactive]')) {
-        setFocusedElement(null);
-      }
-    }, 100);
-  };
-
-  const handleProjectClick = (projectId) => {
-    setActiveProject(activeProject === projectId ? null : projectId);
-    setIsPlaying(false);
-  };
-
-  const togglePlay = () => {
-    setIsPlaying(!isPlaying);
-  };
-
-  const toggleExpand = () => {
-    setIsExpanded(!isExpanded);
-  };
-
-  const handleImageClick = (imageUrl, e) => {
-    e.stopPropagation();
-    setActiveImage(activeImage === imageUrl ? null : imageUrl);
-  };
-
   return (
-    <section id="projects" className="py-8 md:py-16 px-4 relative overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-40 -left-40 w-80 h-80 bg-gradient-to-r from-blue-500/5 to-purple-500/5 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-          className="absolute -bottom-40 -right-40 w-80 h-80 bg-gradient-to-r from-green-500/5 to-cyan-500/5 rounded-full blur-3xl"
-        />
-      </div>
+    <section id="projects" className="py-6 md:py-8 px-3">
+      <div className="max-w-7xl mx-auto">
+        {/* Header - COMPACT */}
+        <div className="text-center mb-4 md:mb-6">
+          <h2 className="text-xl md:text-3xl font-bold mb-1">
+            Featured Projects
+          </h2>
+          <p className="text-gray-400 text-xs md:text-sm max-w-lg mx-auto">
+            Impactful solutions delivering measurable results
+          </p>
+        </div>
 
-      <div className="max-w-7xl mx-auto relative z-10" ref={containerRef}>
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="text-center mb-8 md:mb-12"
-        >
-          <motion.h2 
-            className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 relative inline-block"
-            whileHover={{ scale: 1.02 }}
-            tabIndex={0}
-            onFocus={() => handleFocus('heading')}
-            onBlur={handleBlur}
-            style={{ outline: 'none' }}
-          >
-            My{' '}
-            <motion.span 
-              className="gradient-text bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent"
-              animate={{ 
-                backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-              }}
-              transition={{ 
-                duration: 5, 
-                repeat: Infinity,
-                ease: "linear"
-              }}
-              style={{
-                backgroundSize: '200% 100%',
-                display: 'inline-block'
-              }}
-            >
-              Projects
-            </motion.span>
-            <motion.div
-              className={`absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-opacity ${
-                focusedElement === 'heading' ? 'opacity-100' : 'opacity-80'
-              }`}
-              initial={{ width: 0 }}
-              whileInView={{ width: 96 }}
-              transition={{ duration: 0.8 }}
-            />
-          </motion.h2>
-          
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-gray-400 max-w-2xl mx-auto text-base md:text-lg lg:text-xl"
-          >
-            Showcase of my recent work and{' '}
-            <span className="text-blue-400 font-medium">technical implementations</span>
-          </motion.p>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8 md:mb-12"
-        >
+        {/* Stats - COMPACT */}
+        <div className="grid grid-cols-3 gap-1.5 mb-4 md:mb-6">
           {stats.map((stat, index) => (
-            <motion.button
-              key={stat.label}
-              type="button"
-              data-interactive="true"
-              data-id={`stat-${index}`}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ 
-                scale: 1.05, 
-                y: -4,
-                boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)"
-              }}
-              whileFocus={{
-                scale: 1.05,
-                y: -4,
-                boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)"
-              }}
-              className={`glass-effect rounded-xl p-4 text-center backdrop-blur-sm border border-gray-700/30 group transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 ${
-                focusedElement === `stat-${index}` ? 'ring-2 ring-blue-500 ring-opacity-50' : ''
-              }`}
-              onFocus={() => handleFocus(`stat-${index}`)}
-              onBlur={handleBlur}
-              tabIndex={0}
+            <div
+              key={index}
+              className="glass-effect rounded p-2 text-center border border-gray-700/30"
             >
-              <div className={`text-2xl md:text-3xl mb-2 transition-transform ${
-                focusedElement === `stat-${index}` ? 'scale-110' : 'group-hover:scale-110'
-              }`}>
-                {stat.icon}
-              </div>
-              <div className="text-xl md:text-2xl font-bold mb-1">
-                {stat.value}
-              </div>
-              <div className={`text-xs md:text-sm transition-colors ${
-                focusedElement === `stat-${index}` ? 'text-gray-300' : 'text-gray-400'
-              }`}>
-                {stat.label}
-              </div>
-            </motion.button>
-          ))}
-        </motion.div>
-
-        {/* Controls */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-8 md:mb-12 flex flex-col md:flex-row justify-between items-center gap-4"
-        >
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <motion.button
-                key={category}
-                type="button"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileFocus={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setSelectedCategory(category)}
-                onFocus={() => handleFocus(`category-${category}`)}
-                onBlur={handleBlur}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 ${
-                  selectedCategory === category
-                    ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white'
-                    : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'
-                } ${
-                  focusedElement === `category-${category}` ? 'ring-2 ring-blue-500 ring-opacity-50' : ''
-                }`}
-                tabIndex={0}
-              >
-                {category.charAt(0).toUpperCase() + category.slice(1)}
-              </motion.button>
-            ))}
-          </div>
-
-          {/* View Controls */}
-          <div className="flex items-center gap-2">
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.1 }}
-              whileFocus={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={togglePlay}
-              onFocus={() => handleFocus('play-control')}
-              onBlur={handleBlur}
-              className="w-10 h-10 rounded-full bg-gray-800/50 flex items-center justify-center text-gray-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
-              tabIndex={0}
-              aria-label={isPlaying ? "Pause auto-play" : "Play auto-play"}
-            >
-              {isPlaying ? <FiPause /> : <FiPlay />}
-            </motion.button>
-            
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.1 }}
-              whileFocus={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={toggleExpand}
-              onFocus={() => handleFocus('expand-control')}
-              onBlur={handleBlur}
-              className="w-10 h-10 rounded-full bg-gray-800/50 flex items-center justify-center text-gray-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
-              tabIndex={0}
-              aria-label={isExpanded ? "Compact view" : "Expanded view"}
-            >
-              {isExpanded ? <FiMinimize2 /> : <FiMaximize2 />}
-            </motion.button>
-          </div>
-        </motion.div>
-
-        {/* Projects Grid */}
-        <div className={`grid ${isExpanded ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'} gap-4 md:gap-6`}>
-          {filteredProjects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              data-interactive="true"
-              data-id={`project-${project.id}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.02, y: -4 }}
-              whileFocus={{ scale: 1.02, y: -4 }}
-              onMouseEnter={() => setHoveredProject(project.id)}
-              onMouseLeave={() => setHoveredProject(null)}
-              onFocus={() => handleFocus(`project-${project.id}`)}
-              onBlur={handleBlur}
-              onClick={() => handleProjectClick(project.id)}
-              className={`glass-effect rounded-2xl overflow-hidden backdrop-blur-sm border border-gray-700/30 relative group cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 ${
-                focusedElement === `project-${project.id}` ? 'ring-2 ring-blue-500 ring-opacity-50' : ''
-              } ${
-                activeProject === project.id ? 'ring-2 ring-blue-500 ring-opacity-50' : ''
-              }`}
-              tabIndex={0}
-              style={{ outline: 'none' }}
-            >
-              {/* Project Image */}
-              <div className="relative overflow-hidden">
-                <motion.img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-48 md:h-56 object-cover"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.3 }}
-                />
-                
-                {/* Overlay */}
-                <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent transition-opacity duration-300 ${
-                  hoveredProject === project.id || focusedElement === `project-${project.id}` ? 'opacity-100' : 'opacity-0'
-                }`}>
-                  <div className="absolute top-4 right-4">
-                    <div className={`px-3 py-1 rounded-full text-xs font-bold ${project.accentColor}/20 backdrop-blur-sm border ${project.accentColor}/30`}>
-                      {project.status}
-                    </div>
-                  </div>
-                  <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                    <span className="text-2xl">{project.icon}</span>
-                    <span className="text-sm text-gray-300">{project.year}</span>
-                  </div>
-                </div>
-
-                {/* Zoom Button */}
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.1 }}
-                  whileFocus={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={(e) => handleImageClick(project.image, e)}
-                  onFocus={() => handleFocus(`project-image-${project.id}`)}
-                  onBlur={handleBlur}
-                  className={`absolute top-4 left-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white transition-all focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50 ${
-                    activeImage === project.image ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                  }`}
-                  tabIndex={0}
-                  aria-label="Zoom image"
-                >
-                  <FiMaximize2 />
-                </motion.button>
-              </div>
-
-              {/* Project Content */}
-              <div className="p-4 md:p-6">
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-bold mb-1 flex items-center gap-2">
-                      {project.title}
-                      <motion.span
-                        animate={{ rotate: hoveredProject === project.id ? 360 : 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="text-lg"
-                      >
-                        {project.icon}
-                      </motion.span>
-                    </h3>
-                    <p className="text-gray-400 text-sm md:text-base">{project.description}</p>
-                  </div>
-                  <motion.div
-                    animate={{ scale: hoveredProject === project.id || focusedElement === `project-${project.id}` ? 1.1 : 1 }}
-                    className={`w-3 h-3 rounded-full ${project.accentColor} ${activeProject === project.id ? 'animate-pulse' : ''}`}
-                  />
-                </div>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech, i) => (
-                    <motion.span
-                      key={tech}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: i * 0.05 }}
-                      className="px-3 py-1 bg-gray-800/50 rounded text-xs hover:bg-gray-700/50 transition-colors"
-                    >
-                      {tech}
-                    </motion.span>
-                  ))}
-                </div>
-
-                {/* Project Stats */}
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                  {Object.entries(project.stats).map(([key, value]) => (
-                    <div key={key} className="text-center p-2 bg-gray-800/30 rounded">
-                      <div className="text-lg font-bold">{value}</div>
-                      <div className="text-xs text-gray-400 capitalize">{key}</div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Project Actions */}
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-3">
-                    <motion.a
-                      href={project.github}
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      whileFocus={{ scale: 1.1, y: -2 }}
-                      whileTap={{ scale: 0.9 }}
-                      onFocus={() => handleFocus(`github-${project.id}`)}
-                      onBlur={handleBlur}
-                      className={`w-10 h-10 rounded-full bg-gray-800/50 flex items-center justify-center text-gray-300 hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 ${
-                        focusedElement === `github-${project.id}` ? 'ring-2 ring-blue-500 ring-opacity-50' : ''
-                      }`}
-                      tabIndex={0}
-                      aria-label="View source code"
-                    >
-                      <FiGithub />
-                    </motion.a>
-                    
-                    <motion.a
-                      href={project.live}
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      whileFocus={{ scale: 1.1, y: -2 }}
-                      whileTap={{ scale: 0.9 }}
-                      onFocus={() => handleFocus(`live-${project.id}`)}
-                      onBlur={handleBlur}
-                      className={`w-10 h-10 rounded-full bg-gradient-to-r ${project.color} flex items-center justify-center text-white transition-all focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50 ${
-                        focusedElement === `live-${project.id}` ? 'ring-2 ring-white ring-opacity-50' : ''
-                      }`}
-                      tabIndex={0}
-                      aria-label="View live demo"
-                    >
-                      <FiExternalLink />
-                    </motion.a>
-                  </div>
-                  
-                  <motion.button
-                    type="button"
-                    whileHover={{ scale: 1.05, x: 2 }}
-                    whileFocus={{ scale: 1.05, x: 2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="text-sm text-gray-400 hover:text-white flex items-center gap-1 focus:outline-none focus:text-white"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleProjectClick(project.id);
-                    }}
-                    onFocus={() => handleFocus(`details-${project.id}`)}
-                    onBlur={handleBlur}
-                    tabIndex={0}
-                    aria-label={activeProject === project.id ? "Hide details" : "Show details"}
-                  >
-                    {activeProject === project.id ? 'Less' : 'More'} details
-                    <motion.span
-                      animate={{ rotate: activeProject === project.id ? 90 : 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <FiChevronRight />
-                    </motion.span>
-                  </motion.button>
-                </div>
-
-                {/* Detailed Information */}
-                <AnimatePresence>
-                  {activeProject === project.id && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="mt-4 overflow-hidden"
-                    >
-                      <div className="pt-4 border-t border-gray-700/30">
-                        <h4 className="font-bold mb-2 flex items-center gap-2">
-                          <FiLayers className="text-blue-400" />
-                          Project Details
-                        </h4>
-                        <p className="text-gray-400 text-sm mb-4">
-                          {project.detailedDescription}
-                        </p>
-                        
-                        <h4 className="font-bold mb-2 flex items-center gap-2">
-                          <FiZap className="text-yellow-500" />
-                          Key Features
-                        </h4>
-                        <div className="grid grid-cols-2 gap-2 mb-4">
-                          {project.features.map((feature, i) => (
-                            <div key={i} className="flex items-center gap-2 text-sm">
-                              <FiStar className="text-green-500 text-xs" />
-                              <span className="text-gray-300">{feature}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.article>
+              <div className="text-base md:text-lg font-bold">{stat.value}</div>
+              <div className="text-[10px] md:text-xs text-gray-400">{stat.label}</div>
+              <div className="text-[9px] md:text-[10px] text-gray-500 mt-0.5">{stat.desc}</div>
+            </div>
           ))}
         </div>
 
-        {/* Call to Action */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-8 md:mt-12 text-center"
-        >
-          <div className="glass-effect rounded-2xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/30">
-            <h3 className="text-2xl md:text-3xl font-bold mb-4 flex items-center justify-center gap-3">
-              <FiCode className="text-blue-400" />
-              Want to See More?
-            </h3>
-            <p className="text-gray-400 mb-6 max-w-2xl mx-auto">
-              I have many more projects in my portfolio. Let's discuss how I can help bring your ideas to life!
-            </p>
-            <motion.a
-              href="#contact"
-              whileHover={{ 
-                scale: 1.05, 
-                y: -2,
-                boxShadow: "0 20px 40px -10px rgba(59, 130, 246, 0.5)"
-              }}
-              whileFocus={{ 
-                scale: 1.05, 
-                y: -2,
-                boxShadow: "0 20px 40px -10px rgba(59, 130, 246, 0.5)"
-              }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full font-semibold text-white relative overflow-hidden group focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50"
-              tabIndex={0}
+        {/* Category Filter - COMPACT for mobile */}
+        <div className="flex flex-wrap gap-1.5 mb-4 justify-center">
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`px-3 py-1.5 text-xs rounded-full transition-all ${
+                selectedCategory === category
+                  ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-md'
+                  : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+              }`}
             >
-              <span className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-              <span className="relative z-10">Discuss a Project</span>
-              <FiChevronRight className="relative z-10" />
-            </motion.a>
+              {category.charAt(0).toUpperCase() + category.slice(1)}
+            </button>
+          ))}
+        </div>
+
+        {/* Projects Grid - 2 columns on mobile, 3 on tablet, 4 on desktop */}
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3">
+          {filteredProjects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.05 }}
+              className="group"
+            >
+              <div
+                className={`glass-effect rounded-lg overflow-hidden border border-gray-700/30 cursor-pointer h-full ${
+                  activeProject === project.id ? 'ring-1 ring-blue-500/50 shadow-md' : ''
+                }`}
+                onClick={() => setActiveProject(activeProject === project.id ? null : project.id)}
+              >
+                {/* Image with Overlay - COMPACT */}
+                <div className="relative h-28 sm:h-32 overflow-hidden">
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                    <div className="absolute bottom-2 left-2 right-2">
+                      <div className="text-white font-medium text-xs truncate">
+                        {project.title}
+                      </div>
+                      <div className="text-green-400 text-[10px] flex items-center gap-0.5 mt-0.5">
+                        <FiTrendingUp className="text-[8px]" />
+                        {project.impact}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute top-1.5 right-1.5 text-[10px] text-white bg-black/40 px-1.5 py-0.5 rounded">
+                    {project.year}
+                  </div>
+                </div>
+
+                {/* Content - COMPACT for mobile */}
+                <div className="p-2 sm:p-3">
+                  <p className="text-gray-300 text-[11px] sm:text-xs mb-2 line-clamp-2">
+                    {project.description}
+                  </p>
+
+                  {/* Tech Stack - COMPACT */}
+                  <div className="flex flex-wrap gap-1 mb-2">
+                    {project.tech.slice(0, 2).map((tech, i) => (
+                      <span
+                        key={i}
+                        className="px-1.5 py-0.5 bg-gray-800/50 rounded text-[9px] sm:text-[10px]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.tech.length > 2 && (
+                      <span className="px-1.5 py-0.5 bg-gray-800/50 rounded text-[9px] sm:text-[10px] text-gray-400">
+                        +{project.tech.length - 2}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Metrics - COMPACT */}
+                  <div className="grid grid-cols-2 gap-1.5 mb-2">
+                    {Object.entries(project.metrics).map(([key, value]) => (
+                      <div 
+                        key={key}
+                        className="text-center p-1 bg-gradient-to-br from-gray-800/30 to-gray-900/30 rounded"
+                      >
+                        <div className="text-xs sm:text-sm font-bold truncate">{value}</div>
+                        <div className="text-[9px] text-gray-400 uppercase truncate">{key}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Actions - COMPACT */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex gap-1.5">
+                      <a
+                        href={project.github}
+                        className="w-6 h-6 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:text-white transition-colors text-[10px]"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <FiGithub />
+                      </a>
+                      <a
+                        href={project.live}
+                        className={`w-6 h-6 rounded-full bg-gradient-to-r ${project.color} flex items-center justify-center text-white text-[10px]`}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <FiExternalLink />
+                      </a>
+                    </div>
+                    
+                    <button
+                      className="text-[10px] text-blue-400 hover:text-blue-300 flex items-center gap-0.5"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveProject(activeProject === project.id ? null : project.id);
+                      }}
+                    >
+                      {activeProject === project.id ? 'Less' : 'More'}
+                      <FiChevronRight className={`text-[10px] transition-transform ${
+                        activeProject === project.id ? 'rotate-90' : ''
+                      }`} />
+                    </button>
+                  </div>
+
+                  {/* Detailed Info - COMPACT */}
+                  <AnimatePresence>
+                    {activeProject === project.id && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="mt-2 pt-2 border-t border-gray-700/30 overflow-hidden"
+                      >
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <FiStar className="text-yellow-500 text-[10px]" />
+                          <h4 className="font-bold text-[11px]">Achievements</h4>
+                        </div>
+                        <ul className="space-y-1">
+                          {project.achievements.map((achievement, i) => (
+                            <li
+                              key={i}
+                              className="text-[10px] text-gray-300 flex items-start gap-1"
+                            >
+                              <div className="w-1.5 h-1.5 rounded-full bg-green-500 mt-0.5 flex-shrink-0"></div>
+                              <span className="leading-tight">{achievement}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Show More Button - COMPACT */}
+        {filteredProjects.length > 8 && (
+          <div className="mt-4 text-center">
+            <button className="px-4 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-full text-xs transition-colors">
+              Load More
+            </button>
           </div>
-        </motion.div>
+        )}
+
+        {/* Case Studies CTA - COMPACT */}
+        <div className="mt-6 text-center">
+          <div className="glass-effect rounded-lg p-4 border border-gray-700/30 max-w-lg mx-auto">
+            <h3 className="font-bold text-sm mb-1">Need Detailed Case Studies?</h3>
+            <p className="text-gray-400 text-xs mb-3">
+              Each project includes ROI analysis and business impact metrics.
+            </p>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full text-xs font-medium hover:shadow-md transition-shadow"
+            >
+              Request Case Studies
+              <FiChevronRight className="text-xs" />
+            </a>
+          </div>
+        </div>
       </div>
 
-      {/* Image Modal */}
-      <AnimatePresence>
-        {activeImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-            onClick={() => setActiveImage(null)}
-          >
-            <motion.img
-              initial={{ scale: 0.8 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.8 }}
-              src={activeImage}
-              alt="Project preview"
-              className="max-w-full max-h-full rounded-lg shadow-2xl"
-            />
-            <button
-              type="button"
-              onClick={() => setActiveImage(null)}
-              className="absolute top-4 right-4 text-white text-2xl hover:text-gray-300 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50 p-2"
-              aria-label="Close image"
-            >
-              ✕
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <style jsx>{`
+        .glass-effect {
+          background: rgba(30, 41, 59, 0.3);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+        }
+        .line-clamp-2 {
+          overflow: hidden;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+        }
+        .truncate {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      `}</style>
     </section>
   );
 };

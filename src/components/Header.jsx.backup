@@ -93,27 +93,27 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full">
         <div className="flex justify-between items-center h-full">
           {/* Logo with animation */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-3 space-x-2">
             <motion.div
               whileHover={{ scale: 1.1, rotate: 360 }}
               transition={{ duration: 0.5 }}
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center cursor-pointer"
+              className="w-12 h-12 sm:w-9 sm:h-9 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center gap-3 justify-center cursor-pointer" object-cover border-2 border-gray-200
             >
               <span className="font-bold text-white text-sm">
               <img 
                 src="/Hope.jpg" 
                 alt="Abdi Hope" 
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover"
+                className="w-12 h-12 sm:w-9 sm:h-9 rounded-full object-cover" object-cover border-2 border-gray-200
               />
             </span>
             </motion.div>
-            <span className="font-bold text-lg sm:text-xl bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
+            <span className="font-bold text-sm sm:text-base bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
               Abdi Abiot
             </span>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center gap-3 space-x-6">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
@@ -123,7 +123,7 @@ const Header = () => {
                   onClick={(e) => handleNavClick(item.href, e)}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`relative flex items-center space-x-2 px-3 py-1.5 rounded-lg transition-all duration-200 ${
+                  className={`relative flex items-center gap-3 space-x-2 px-3 py-1.5 rounded-full transition-all duration-200 ${
                     isActive
                       ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 shadow-sm'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
@@ -134,7 +134,7 @@ const Header = () => {
                   {isActive && (
                     <motion.div
                       layoutId="activeIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full" object-cover border-2 border-gray-200
                       initial={false}
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
@@ -145,24 +145,24 @@ const Header = () => {
           </nav>
 
           {/* Right Side Controls */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-3 space-x-4">
             {/* Theme Toggle - Updated to use context */}
             <motion.button
               whileHover={{ scale: 1.1, rotate: 15 }}
               whileTap={{ scale: 0.9 }}
               onClick={toggleTheme} // Use toggleTheme from context
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center gap-3 justify-center bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" object-cover border-2 border-gray-200
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
             >
               {theme === 'dark' ? (
-                <FiSun className="text-yellow-500 text-lg" />
+                <FiSun className="text-yellow-500 text-sm" />
               ) : (
-                <FiMoon className="text-gray-700 text-lg" />
+                <FiMoon className="text-gray-700 text-sm" />
               )}
             </motion.button>
 
             {/* Social Links - Desktop */}
-            <div className="hidden md:flex items-center space-x-2">
+            <div className="hidden md:flex items-center gap-3 space-x-2">
               {socialLinks.map((link, index) => (
                 <motion.a
                   key={index}
@@ -171,7 +171,7 @@ const Header = () => {
                   rel="noopener noreferrer"
                   whileHover={{ y: -2, scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  className="w-9 h-9 rounded-full flex items-center justify-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-blue-900/30 hover:text-blue-600 dark:hover:text-blue-400 transition-all"
+                  className="w-9 h-9 rounded-full flex items-center gap-3 justify-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-blue-900/30 hover:text-blue-600 dark:hover:text-blue-400 transition-all" object-cover border-2 border-gray-200
                 >
                   {link.icon}
                 </motion.a>
@@ -181,11 +181,11 @@ const Header = () => {
             {/* Mobile Menu Button */}
             <motion.button
               whileTap={{ scale: 0.9 }}
-              className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
+              className="md:hidden w-9 h-9 rounded-full flex items-center gap-3 justify-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300" object-cover border-2 border-gray-200
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
             >
-              {isOpen ? <FiX className="text-lg" /> : <FiMenu className="text-lg" />}
+              {isOpen ? <FiX className="text-sm" /> : <FiMenu className="text-sm" />}
             </motion.button>
           </div>
         </div>
@@ -207,18 +207,18 @@ const Header = () => {
                     href={item.href}
                     onClick={(e) => handleNavClick(item.href, e)}
                     whileTap={{ scale: 0.98 }}
-                    className={`flex items-center space-x-3 p-3 rounded-lg transition-all ${
+                    className={`flex items-center gap-3 space-x-3 p-3 rounded-full transition-all ${
                       isActive
                         ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
                         : 'hover:bg-gray-100 dark:hover:bg-gray-800'
                     }`}
                   >
-                    <span className="text-lg">{item.icon}</span>
+                    <span className="text-sm">{item.icon}</span>
                     <span className="font-medium">{item.name}</span>
                     {isActive && (
                       <motion.div
                         layoutId="mobileActiveIndicator"
-                        className="ml-auto w-2 h-2 rounded-full bg-blue-500"
+                        className="ml-auto w-2 h-2 rounded-full bg-blue-500" object-cover border-2 border-gray-200
                         initial={false}
                       />
                     )}
@@ -237,7 +237,7 @@ const Header = () => {
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
-                      className="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
+                      className="w-12 h-12 rounded-full flex items-center gap-3 justify-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300" object-cover border-2 border-gray-200
                     >
                       {link.icon}
                     </motion.a>
