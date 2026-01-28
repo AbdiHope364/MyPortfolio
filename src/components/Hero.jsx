@@ -246,7 +246,7 @@ const Hero = () => {
         </div>
       </motion.div>
 
-      <style jsx>{`
+      <style>{`
         .glass-effect {
           background: rgba(30, 41, 59, 0.3);
           backdrop-filter: blur(10px);

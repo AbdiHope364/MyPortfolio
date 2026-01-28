@@ -292,23 +292,7 @@ const Contact = () => {
               </form>
             </div>
 
-            {/* Quick Call CTA */}
-            <div className="glass-effect rounded-lg p-4 border border-gray-700/30">
-              <h4 className="font-bold text-sm mb-2">Schedule a Call</h4>
-              <p className="text-gray-400 text-xs mb-3">
-                Prefer a quick chat? Let's schedule a 15-minute call.
-              </p>
-              <motion.a
-                href="https://calendly.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.03 }}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full text-sm font-medium hover:shadow-lg transition-shadow"
-              >
-                Book a Call
-                <FiChevronRight />
-              </motion.a>
-            </div>
+            
           </div>
         </div>
 

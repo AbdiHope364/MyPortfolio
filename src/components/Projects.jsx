@@ -121,44 +121,7 @@ const Projects = () => {
         'Calendar integration'
       ]
     },
-    {
-      id: 7,
-      title: 'Healthcare Portal',
-      description: 'Patient management system',
-      tech: ['React', 'Node.js', 'PostgreSQL'],
-      image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-      github: '#',
-      live: '#',
-      category: 'web',
-      year: '2023',
-      impact: 'HIPAA compliant solution',
-      metrics: { clinics: '20+', patients: '50k+' },
-      color: 'from-teal-500 to-cyan-500',
-      achievements: [
-        'HIPAA compliant architecture',
-        'Secure patient data',
-        'Appointment scheduling'
-      ]
-    },
-    {
-      id: 8,
-      title: 'E-Learning Platform',
-      description: 'Online course marketplace',
-      tech: ['React', 'Express', 'MongoDB', 'Stripe'],
-      image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-      github: '#',
-      live: '#',
-      category: 'web',
-      year: '2024',
-      impact: '30k+ course enrollments',
-      metrics: { courses: '500+', students: '30k+' },
-      color: 'from-red-500 to-pink-500',
-      achievements: [
-        'Video streaming platform',
-        'Progress tracking',
-        'Instructor payouts'
-      ]
-    }
+   
   ];
 
   const categories = ['all', 'web', 'mobile', 'ai'];
@@ -367,25 +330,10 @@ const Projects = () => {
           </div>
         )}
 
-        {/* Case Studies CTA - COMPACT */}
-        <div className="mt-6 text-center">
-          <div className="glass-effect rounded-lg p-4 border border-gray-700/30 max-w-lg mx-auto">
-            <h3 className="font-bold text-sm mb-1">Need Detailed Case Studies?</h3>
-            <p className="text-gray-400 text-xs mb-3">
-              Each project includes ROI analysis and business impact metrics.
-            </p>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full text-xs font-medium hover:shadow-md transition-shadow"
-            >
-              Request Case Studies
-              <FiChevronRight className="text-xs" />
-            </a>
-          </div>
-        </div>
+        
       </div>
 
-      <style jsx>{`
+      <style>{`
         .glass-effect {
           background: rgba(30, 41, 59, 0.3);
           backdrop-filter: blur(10px);

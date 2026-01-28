@@ -276,27 +276,10 @@ const About = () => {
           </div>
         </div>
 
-        {/* COMPACT: Call to Action */}
-        <div className="mt-6 md:mt-8 text-center">
-          <div className="glass-effect rounded-xl p-4 backdrop-blur-sm border border-gray-700/30">
-            <h3 className="text-lg font-bold mb-2">
-              Let's Build Something Amazing
-            </h3>
-            <p className="text-gray-400 text-sm mb-4 max-w-md mx-auto">
-              Have a project? Let's collaborate to bring your ideas to life.
-            </p>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full font-medium text-sm text-white hover:scale-105 transition-transform focus:outline-none"
-            >
-              Start a Conversation
-              <FiChevronRight />
-            </a>
-          </div>
-        </div>
+        
       </div>
 
-      <style jsx>{`
+      <style>{`
         .glass-effect {
           background: rgba(30, 41, 59, 0.3);
           backdrop-filter: blur(10px);

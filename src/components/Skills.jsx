@@ -325,26 +325,10 @@ const Skills = () => {
           </div>
         </div>
 
-        {/* COMPACT: CTA */}
-        <div className="mt-6 text-center">
-          <div className="glass-effect rounded-xl p-4 border border-gray-700/30 max-w-lg mx-auto">
-            <h3 className="font-bold mb-2">Need Specific Expertise?</h3>
-            <p className="text-gray-400 text-sm mb-3">
-              I'm constantly expanding my skills to solve diverse technical challenges.
-            </p>
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.03 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full text-sm font-medium hover:shadow-lg transition-shadow"
-            >
-              Discuss Technical Requirements
-              <FiChevronRight />
-            </motion.a>
-          </div>
-        </div>
+       
       </div>
 
-      <style jsx>{`
+      <style>{`
         .glass-effect {
           background: rgba(30, 41, 59, 0.3);
           backdrop-filter: blur(10px);
