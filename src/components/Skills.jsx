@@ -10,142 +10,106 @@ const Skills = () => {
     {
       title: 'Frontend',
       icon: <FiCode />,
-      description: 'React, TypeScript, Next.js, Tailwind',
+      description: 'ReactJS, JavaScript, Tailwind',
       color: 'from-blue-500 to-cyan-500',
       skills: [
         { 
-          name: 'React', 
-          level: 95,
-          description: 'Component-based UIs',
+          name: 'ReactJS', 
+          level: 90,
+          description: 'Component-based UIs, Hooks, Context',
           proficiency: 'Expert'
         },
         { 
-          name: 'TypeScript', 
-          level: 90,
-          description: 'Type-safe JavaScript',
-          proficiency: 'Advanced'
-        },
-        { 
-          name: 'Next.js', 
-          level: 85,
-          description: 'Full-stack React framework',
-          proficiency: 'Advanced'
+          name: 'JavaScript', 
+          level: 95,
+          description: 'ES6+, DOM Manipulation, Async',
+          proficiency: 'Expert'
         },
         { 
           name: 'Tailwind CSS', 
-          level: 95,
-          description: 'Utility-first CSS',
-          proficiency: 'Expert'
+          level: 85,
+          description: 'Utility-first styling framework',
+          proficiency: 'Advanced'
         },
       ],
-      tools: ['Vite', 'Redux', 'React Query', 'Framer Motion']
+      tools: ['HTML5', 'CSS3', 'Bootstrap', 'Responsive Design']
     },
     {
       title: 'Backend',
       icon: <FiDatabase />,
-      description: 'Node.js, Python, PostgreSQL, MongoDB',
+      description: 'Node.js, Java, PHP',
       color: 'from-purple-500 to-pink-500',
       skills: [
         { 
           name: 'Node.js', 
-          level: 90,
-          description: 'Scalable server applications',
-          proficiency: 'Expert'
-        },
-        { 
-          name: 'Python', 
-          level: 85,
-          description: 'Backend & data processing',
+          level: 80,
+          description: 'Server-side JavaScript runtime',
           proficiency: 'Advanced'
         },
         { 
-          name: 'PostgreSQL', 
-          level: 80,
-          description: 'Relational database',
+          name: 'Java', 
+          level: 75,
+          description: 'Object-oriented programming',
           proficiency: 'Intermediate'
         },
         { 
-          name: 'MongoDB', 
-          level: 75,
-          description: 'NoSQL database',
+          name: 'PHP', 
+          level: 70,
+          description: 'Server-side scripting language',
           proficiency: 'Intermediate'
         },
       ],
-      tools: ['Express', 'FastAPI', 'Prisma', 'Redis']
+      tools: ['Express.js', 'REST APIs', 'Middleware', 'Authentication']
     },
     {
-      title: 'DevOps',
-      icon: <FiCloud />,
-      description: 'AWS, Docker, Git, CI/CD',
+      title: 'Databases',
+      icon: <FiDatabase />,
+      description: 'MySQL, MongoDB',
       color: 'from-green-500 to-emerald-500',
       skills: [
         { 
-          name: 'AWS', 
-          level: 70,
-          description: 'Cloud infrastructure',
-          proficiency: 'Intermediate'
-        },
-        { 
-          name: 'Docker', 
-          level: 75,
-          description: 'Containerization',
-          proficiency: 'Intermediate'
-        },
-        { 
-          name: 'Git', 
-          level: 95,
-          description: 'Version control',
-          proficiency: 'Expert'
-        },
-        { 
-          name: 'CI/CD', 
-          level: 70,
-          description: 'Automated pipelines',
-          proficiency: 'Intermediate'
-        },
-      ],
-      tools: ['GitHub Actions', 'Nginx', 'Linux', 'PM2']
-    },
-    {
-      title: 'UI/UX',
-      icon: <FiLayers />,
-      description: 'Figma, Prototyping, Wireframing',
-      color: 'from-orange-500 to-red-500',
-      skills: [
-        { 
-          name: 'Figma', 
+          name: 'MySQL', 
           level: 85,
-          description: 'Interface design',
+          description: 'Relational database management',
           proficiency: 'Advanced'
         },
         { 
-          name: 'Adobe XD', 
-          level: 75,
-          description: 'UX/UI design',
-          proficiency: 'Intermediate'
-        },
-        { 
-          name: 'Prototyping', 
+          name: 'MongoDB', 
           level: 80,
-          description: 'Interactive prototypes',
+          description: 'NoSQL document database',
+          proficiency: 'Advanced'
+        },
+      ],
+      tools: ['CRUD Operations', 'Indexing', 'Aggregation', 'Schema Design']
+    },
+    {
+      title: 'Tools & Languages',
+      icon: <FiLayers />,
+      description: 'C++, GitHub, Version Control',
+      color: 'from-orange-500 to-red-500',
+      skills: [
+        { 
+          name: 'C++', 
+          level: 70,
+          description: 'System programming language',
           proficiency: 'Intermediate'
         },
         { 
-          name: 'Wireframing', 
+          name: 'GitHub', 
           level: 90,
-          description: 'Layout planning',
+          description: 'Version control & collaboration',
           proficiency: 'Expert'
         },
       ],
-      tools: ['Photoshop', 'Illustrator', 'User Testing', 'Accessibility']
+      tools: ['Git', 'VS Code', 'Postman', 'NPM/Yarn']
     },
   ];
 
   const stats = [
-    { label: 'Total Skills', value: '20+' },
-    { label: 'Years Exp', value: '5+' },
-    { label: 'Projects', value: '50+' },
-    { label: 'Tech Stack', value: '15+' },
+    { label: 'Total Skills', value: '10+' },
+    { label: 'Years Exp', value: '2+' },
+    { label: 'Projects', value: '15+' },
+    { label: 'Tech Stack', value: '10+' },
   ];
 
   const toggleCategory = (index) => {
@@ -155,17 +119,15 @@ const Skills = () => {
   return (
     <section id="skills" className="py-8 md:py-12 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* COMPACT: Header */}
         <div className="text-center mb-6">
           <h2 className="text-2xl md:text-4xl font-bold mb-2">
             Technical Skills
           </h2>
           <p className="text-gray-400 text-sm md:text-base max-w-lg mx-auto">
-            Technologies and tools I use to build scalable solutions
+            My tech stack and proficiency levels across different domains
           </p>
         </div>
 
-        {/* COMPACT: Stats */}
         <div className="grid grid-cols-4 gap-2 mb-6">
           {stats.map((stat, index) => (
             <div
@@ -178,7 +140,6 @@ const Skills = () => {
           ))}
         </div>
 
-        {/* COMPACT: Skill Categories - 4 columns on desktop */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
           {skillCategories.map((category, catIndex) => (
             <motion.div
@@ -192,7 +153,6 @@ const Skills = () => {
               }`}
               onClick={() => toggleCategory(catIndex)}
             >
-              {/* Category Header */}
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-3">
                   <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${category.color} flex items-center justify-center text-white`}>
@@ -208,7 +168,6 @@ const Skills = () => {
                 }`} />
               </div>
 
-              {/* Skills Progress */}
               <div className="space-y-2 mb-3">
                 {category.skills.slice(0, 3).map((skill, skillIndex) => (
                   <div
@@ -243,7 +202,6 @@ const Skills = () => {
                 )}
               </div>
 
-              {/* Expanded Details */}
               {expandedCategory === catIndex && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
@@ -286,7 +244,6 @@ const Skills = () => {
           ))}
         </div>
 
-        {/* COMPACT: Learning Progress */}
         <div className="mt-6">
           <div className="glass-effect rounded-xl p-4 border border-gray-700/30">
             <div className="flex items-center justify-between mb-4">
@@ -301,9 +258,9 @@ const Skills = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {[
-                { name: 'GraphQL', progress: 60, color: 'from-pink-500 to-rose-500' },
-                { name: 'React Native', progress: 50, color: 'from-blue-500 to-cyan-500' },
-                { name: 'AWS Advanced', progress: 40, color: 'from-orange-500 to-yellow-500' },
+                { name: 'TypeScript', progress: 65, color: 'from-blue-500 to-indigo-500' },
+                { name: 'Next.js', progress: 50, color: 'from-gray-600 to-black' },
+                { name: 'GraphQL', progress: 40, color: 'from-pink-500 to-rose-500' },
               ].map((item, index) => (
                 <div key={item.name} className="space-y-1.5">
                   <div className="flex justify-between">
@@ -324,8 +281,6 @@ const Skills = () => {
             </div>
           </div>
         </div>
-
-       
       </div>
 
       <style>{`

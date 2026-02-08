@@ -2,16 +2,19 @@
   "version": "0.2",
   "words": [
     "Abdi",
-    "Abiot",
     "Abdihope",
-    "Wireframing",
-    "Framer",
-    "Vite",
-    "Tailwind",
-    "jsx",
-    "tsx",
+    "Abiot",
     "autoprefixer",
-    
+    "Chakra",
+    "Framer",
+    "jsx",
+    "mousedown",
+    "noopener",
+    "noreferrer",
+    "Tailwind",
+    "tsx",
+    "Vite",
+    "Wireframing"
   ],
   "ignorePaths": [
     "node_modules",

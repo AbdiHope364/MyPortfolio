@@ -20,19 +20,19 @@ const Hero = () => {
   // COMPACT: Simplified stats
   const stats = [
     {
-      value: "50+",
+      value: "5+",
       label: "Projects",
       color: "text-blue-400",
       icon: <FiCode className="text-sm" />,
     },
     {
-      value: "5+",
+      value: "1+",
       label: "Years Exp",
       color: "text-purple-400",
       icon: <FiTrendingUp className="text-sm" />,
     },
     {
-      value: "100%",
+      value: "70%",
       label: "Satisfaction",
       color: "text-green-400",
       icon: <FiStar className="text-sm" />,
@@ -40,7 +40,7 @@ const Hero = () => {
   ];
 
   // COMPACT: Tech stack highlights only
-  const techHighlights = ["React", "Node.js", "TypeScript", "Tailwind", "Next.js", "MongoDB"];
+  const techHighlights = ["React", "Node.js", "TypeScript", "Tailwind", "Next.js", "MongoDB","MySQL","Java","C++"];
 
   return (
     <section
@@ -161,7 +161,7 @@ const Hero = () => {
               className="relative inline-block pt-2"
             >
               <h2 className="text-xl sm:text-2xl md:text-3xl text-gray-300">
-                Full Stack Developer
+                Frontend Developer
               </h2>
               <motion.div
                 className="absolute -bottom-1 left-0 w-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500"

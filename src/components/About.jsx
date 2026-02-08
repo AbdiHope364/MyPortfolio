@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiUser, FiTarget, FiAward, FiHeart, FiCode, FiTrendingUp, FiCheckCircle, FiChevronRight, FiZap, FiStar } from 'react-icons/fi';
+import { FiUser, FiTarget, FiAward, FiHeart, FiCode, FiTrendingUp, FiCheckCircle, FiChevronRight, FiZap, FiStar, FiLayout } from 'react-icons/fi';
 import { useState, useEffect, useRef } from 'react';
 
 const About = () => {
@@ -8,94 +8,88 @@ const About = () => {
   const [showStoryDetail, setShowStoryDetail] = useState(false);
   const [isCTAHovered, setIsCTAHovered] = useState(false);
 
-  // COMPACT: Removed unnecessary data arrays and kept only essential
+  // Frontend focused facts
   const facts = [
     { 
-      icon: <FiUser />, 
-      value: 'Full Stack', 
+      icon: <FiLayout />, 
+      value: 'UI/UX', 
       label: 'Specialization',
-      detail: 'Frontend & backend expertise',
+      detail: 'Creating intuitive user interfaces',
       color: 'blue',
       gradient: 'from-blue-500 to-cyan-500'
     },
     { 
       icon: <FiTarget />, 
-      value: 'Problem Solver', 
-      label: 'Approach',
-      detail: 'Solving complex technical challenges',
+      value: 'Performance', 
+      label: 'Focus',
+      detail: 'Optimizing for speed and efficiency',
       color: 'green',
       gradient: 'from-green-500 to-emerald-500'
     },
     { 
       icon: <FiAward />, 
-      value: '5+ Years', 
-      label: 'Experience',
-      detail: 'Multiple industry experience',
+      value: '2+ Years', 
+      label: 'Frontend Experience',
+      detail: 'Modern frontend development',
       color: 'purple',
       gradient: 'from-purple-500 to-pink-500'
     },
   ];
 
+  // Frontend focused skills
   const skills = [
     { 
-      name: 'Frontend', 
-      level: 95,
-      tech: ['React', 'Vue', 'TypeScript'],
+      name: 'React/Next.js', 
+      level: 85,
+      tech: ['React', 'Next.js', 'TypeScript'],
       color: 'blue',
       gradient: 'from-blue-500 to-cyan-500'
     },
     { 
-      name: 'Backend', 
-      level: 90,
-      tech: ['Node.js', 'Python', 'Express'],
+      name: 'UI Frameworks', 
+      level: 80,
+      tech: ['Tailwind', ],
       color: 'green',
       gradient: 'from-green-500 to-emerald-500'
     },
     { 
-      name: 'UI/UX', 
-      level: 85,
-      tech: ['Figma', 'Prototyping'],
+      name: 'Responsive Design', 
+      level: 90,
+      tech: ['Mobile First', 'Cross-browser'],
       color: 'purple',
       gradient: 'from-purple-500 to-pink-500'
     },
   ];
 
   const achievements = [
-    { icon: '🚀', label: 'Projects', value: '50+' },
-    { icon: '👥', label: 'Clients', value: '30+' },
-    { icon: '🔄', label: 'Reusability', value: '85%' },
+    { icon: '🚀', label: 'Frontend Projects', value: '10+' },
+    { icon: '🎨', label: 'UI Designs', value: '50+' },
+    { icon: '⚡', label: 'Performance', value: '95+' },
   ];
-
-  // COMPACT: Removed typing effect for faster load
-  useEffect(() => {
-    // Any necessary effects here
-  }, []);
 
   return (
     <section id="about" className="py-8 md:py-12 px-4 relative overflow-hidden">
-      {/* COMPACT: Simplified background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-20 -left-20 w-40 h-40 bg-gradient-to-r from-blue-500/5 to-purple-500/5 rounded-full blur-xl" />
         <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-gradient-to-r from-green-500/5 to-cyan-500/5 rounded-full blur-xl" />
       </div>
 
       <div className="max-w-5xl mx-auto relative z-10">
-        {/* COMPACT: Header with less spacing */}
         <div className="text-center mb-6 md:mb-8">
           <h2 className="text-2xl md:text-4xl font-bold mb-3">
-            About Me
+            Frontend Developer
           </h2>
           
           <p className="text-gray-400 max-w-xl mx-auto text-sm md:text-base">
-            Full Stack Developer creating digital experiences that combine{' '}
-            <span className="text-blue-400 font-medium">functionality</span> with{' '}
-            <span className="text-purple-400 font-medium">aesthetics</span>
+            Crafting engaging user interfaces with focus on{' '}
+            <span className="text-blue-400 font-medium">performance</span>,{' '}
+            <span className="text-purple-400 font-medium">accessibility</span>, and{' '}
+            <span className="text-green-400 font-medium">user experience</span>
           </p>
         </div>
 
-        {/* COMPACT: Achievement Stats - tighter grid */}
         <div className="grid grid-cols-3 gap-2 mb-6 md:mb-8">
-          {achievements.map((item, index) => (
+          {achievements.map((item) => (
             <div
               key={item.label}
               className="glass-effect rounded-lg p-3 text-center backdrop-blur-sm border border-gray-700/30"
@@ -108,20 +102,20 @@ const About = () => {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6 md:gap-8">
-          {/* Left Column - COMPACT Personal Story */}
+          {/* Left Column */}
           <div className="space-y-6">
             {/* Personal Story */}
             <div className="space-y-4">
               <h3 className="text-xl md:text-2xl font-bold mb-3 flex items-center gap-2">
                 <FiUser className="text-blue-400" />
-                My Journey
+                My Frontend Journey
               </h3>
               
               <div className="glass-effect backdrop-blur-sm rounded-xl p-4 border border-gray-700/30">
                 <div className="space-y-3">
                   <p className="text-gray-300 text-sm">
-                    Full Stack Developer with 5+ years building modern web applications. 
-                    Passionate about solving complex problems through clean code and intuitive design.
+                    Frontend Developer with 2+ years specializing in modern web technologies. 
+                    Passionate about creating pixel-perfect, responsive interfaces that provide exceptional user experiences.
                   </p>
                   
                   <AnimatePresence>
@@ -133,8 +127,8 @@ const About = () => {
                         className="overflow-hidden"
                       >
                         <p className="text-gray-300 text-sm mb-2">
-                          Expertise across entire development stack, taking projects from concept to deployment.
-                          Strong in team collaboration and mentoring.
+                          I focus on writing clean, maintainable code while staying updated with the latest frontend technologies. 
+                          My approach combines design thinking with technical excellence to build products that users love.
                         </p>
                       </motion.div>
                     )}
@@ -152,11 +146,11 @@ const About = () => {
               </div>
             </div>
 
-            {/* COMPACT: Key Facts - reduced to 3 items */}
+            {/* Key Facts */}
             <div>
               <h4 className="font-bold mb-3 flex items-center gap-2 text-sm">
                 <FiStar className="text-yellow-500" />
-                Key Facts
+                Frontend Focus
               </h4>
               
               <div className="grid grid-cols-3 gap-2">
@@ -179,13 +173,13 @@ const About = () => {
             </div>
           </div>
 
-          {/* Right Column - COMPACT Skills */}
+          {/* Right Column */}
           <div className="space-y-6">
             {/* Skills */}
             <div className="space-y-4">
               <h3 className="text-xl md:text-2xl font-bold mb-3 flex items-center gap-2">
                 <FiZap className="text-yellow-500" />
-                Expertise
+                Frontend Skills
               </h3>
               
               <div className="glass-effect backdrop-blur-sm rounded-xl p-4 border border-gray-700/30">
@@ -212,7 +206,7 @@ const About = () => {
                           whileInView={{ width: `${skill.level}%` }}
                           viewport={{ once: true }}
                           transition={{ duration: 1, delay: index * 0.1 }}
-                          className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-500"
+                          className={`h-full rounded-full bg-gradient-to-r ${skill.gradient}`}
                         />
                       </div>
 
@@ -243,18 +237,27 @@ const About = () => {
               </div>
             </div>
 
-            {/* COMPACT: Approach */}
+            {/* Frontend Principles */}
             <div className="space-y-3">
               <h3 className="text-xl md:text-2xl font-bold flex items-center gap-2">
                 <FiTarget className="text-green-500" />
-                Approach
+                Development Principles
               </h3>
               
               <div className="space-y-2">
                 {[
-                  { title: 'User-Centric', desc: 'Intuitive, accessible interfaces' },
-                  { title: 'Clean Code', desc: 'Maintainable, scalable solutions' },
-                  { title: 'Continuous Learning', desc: 'Stay updated with latest tech' }
+                  { 
+                    title: 'Mobile First', 
+                    desc: 'Responsive design starting from mobile'
+                  },
+                  { 
+                    title: 'Performance', 
+                    desc: 'Fast loading and smooth interactions'
+                  },
+                  { 
+                    title: 'Accessibility', 
+                    desc: 'Inclusive design for all users'
+                  }
                 ].map((item, index) => (
                   <div
                     key={index}
@@ -276,7 +279,21 @@ const About = () => {
           </div>
         </div>
 
-        
+        {/* CTA Button */}
+        <div className="text-center mt-8">
+          <a
+            href="#contact"
+            onMouseEnter={() => setIsCTAHovered(true)}
+            onMouseLeave={() => setIsCTAHovered(false)}
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-6 py-3 rounded-lg font-bold transition-all hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20"
+          >
+            <span>Let's Build Something Amazing</span>
+            <FiChevronRight className="transition-transform" />
+          </a>
+          <p className="text-gray-400 text-sm mt-2">
+            Need a frontend developer for your project?
+          </p>
+        </div>
       </div>
 
       <style>{`
