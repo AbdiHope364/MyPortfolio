@@ -261,7 +261,7 @@ const Contact = () => {
                   <input
                     type="text"
                     name="name"
-                    placeholder="e.g. John Doe"
+                    placeholder="e.g. Abdi Hope"
                     value={formData.name}
                     onChange={handleChange}
                     className="w-full px-3.5 py-2.5 bg-slate-50/80 dark:bg-gray-900/50 border border-slate-200 dark:border-gray-700 rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
@@ -278,7 +278,7 @@ const Contact = () => {
                   <input
                     type="email"
                     name="email"
-                    placeholder="e.g. john@example.com"
+                    placeholder="e.g. abdihope24@gmail.com"
                     value={formData.email}
                     onChange={handleChange}
                     className="w-full px-3.5 py-2.5 bg-slate-50/80 dark:bg-gray-900/50 border border-slate-200 dark:border-gray-700 rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
