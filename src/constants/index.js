@@ -7,9 +7,9 @@ export const navItems = [
 ];
 
 export const socialLinks = [
-  { name: 'GitHub', url: 'https://github.com/yourusername' },
-  { name: 'LinkedIn', url: 'https://linkedin.com/in/yourusername' },
-  { name: 'Twitter', url: 'https://twitter.com/yourusername' },
+  { name: 'GitHub', url: 'https://github.com/AbdiHope364' },
+  { name: 'LinkedIn', url: 'https://linkedin.com/in/abdihope' },
+  { name: 'Twitter', url: 'https://twitter.com/abdihope_dev' },
 ];
 
 export const skills = {

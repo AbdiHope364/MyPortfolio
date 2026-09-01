@@ -3,7 +3,7 @@ import {
   FiMenu, FiX, FiHome, FiUser, FiCode, FiMail, FiFolder, 
   FiSun, FiMoon, FiGithub, FiLinkedin, FiChevronDown
 } from 'react-icons/fi';
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring, useScroll } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
 const Header = () => {
@@ -15,17 +15,19 @@ const Header = () => {
   const menuRef = useRef(null);
   
   const { theme, toggleTheme } = useTheme();
+  const { scrollYProgress } = useScroll();
 
   const navItems = [
     { name: 'Home', icon: <FiHome />, href: '#home' },
     { name: 'About', icon: <FiUser />, href: '#about' },
     { name: 'Skills', icon: <FiCode />, href: '#skills' },
+    { name: 'Experience', icon: <FiCode />, href: '#experience' },
     { name: 'Projects', icon: <FiFolder />, href: '#projects' },
     { name: 'Contact', icon: <FiMail />, href: '#contact' },
   ];
 
   const socialLinks = [
-    { icon: <FiGithub />, href: 'https://github.com/Abdi-Hope' },
+    { icon: <FiGithub />, href: 'https://github.com/AbdiHope364' },
     { icon: <FiLinkedin />, href: 'https://linkedin.com/in/abdihope' },
   ];
 
@@ -133,8 +135,8 @@ const Header = () => {
       ref={menuRef}
       className={`fixed w-full z-50 transition-all duration-300 ${
         scrolled 
-          ? 'h-14 shadow-lg backdrop-blur-lg bg-white/80 dark:bg-gray-900/80 border-b border-gray-200/20 dark:border-gray-700/20' 
-          : 'h-16 backdrop-blur-md bg-white/60 dark:bg-gray-900/60'
+          ? 'h-14 shadow-md backdrop-blur-xl bg-white/90 dark:bg-gray-950/90 border-b border-slate-200/80 dark:border-gray-800/80' 
+          : 'h-16 backdrop-blur-md bg-white/75 dark:bg-gray-950/75'
       }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -465,9 +467,9 @@ const Header = () => {
                 damping: 25,
                 mass: 0.8 
               }}
-              className="md:hidden absolute top-full left-4 right-4 mt-2 rounded-2xl shadow-2xl backdrop-blur-xl bg-white/95 dark:bg-gray-900/95 border border-gray-200/20 dark:border-gray-700/20 overflow-hidden"
+              className="md:hidden absolute top-full left-3 right-3 sm:left-4 sm:right-4 mt-2 rounded-2xl shadow-2xl backdrop-blur-xl bg-white/95 dark:bg-gray-950/95 border border-slate-200 dark:border-gray-800 overflow-hidden"
               style={{
-                boxShadow: "0 20px 60px rgba(0, 0, 0, 0.3)"
+                boxShadow: "0 20px 60px rgba(0, 0, 0, 0.15)"
               }}
             >
               {/* Decorative elements */}
@@ -504,8 +506,8 @@ const Header = () => {
                       whileTap={{ scale: 0.98 }}
                       className={`relative flex items-center gap-3 px-4 py-3 rounded-xl transition-all group ${
                         isActive
-                          ? 'bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 text-blue-600 dark:text-blue-400 shadow-sm'
-                          : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                          ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold shadow-sm'
+                          : 'text-slate-700 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-gray-800'
                       }`}
                     >
                       {/* Animated icon */}
@@ -609,6 +611,12 @@ const Header = () => {
           )}
         </AnimatePresence>
       </div>
+
+      {/* Top Scroll Reading Progress Indicator */}
+      <motion.div 
+        className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 origin-left"
+        style={{ scaleX: scrollYProgress }}
+      />
     </header>
   );
 };
