@@ -119,7 +119,7 @@ const About = () => {
               <div className="glass-effect rounded-2xl p-4 sm:p-6">
                 <div className="space-y-3">
                   <p className="text-slate-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
-                    I am a passionate Full-Stack & Frontend Developer with 2+ years of hands-on experience building modern, responsive, and robust digital products.
+                    I am a <strong>4th-year Software Engineering student at Dire Dawa University (DDU)</strong> and an enthusiastic <strong>Full-Stack Web Developer</strong> with a strong foundation in modern web technologies, algorithms, and system design.
                   </p>
                   
                   <AnimatePresence>
@@ -131,10 +131,10 @@ const About = () => {
                         className="overflow-hidden space-y-2 pt-1 text-slate-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed"
                       >
                         <p>
-                          From developing student community platforms like <strong>DDU Focus Community</strong> and marketplace solutions like <strong>WorkBridge</strong> to high-performance single-page apps, I prioritize writing clean, maintainable, and well-tested code.
+                          Throughout my academic journey at Dire Dawa University and practical freelance work, I have architected and deployed production web applications like <strong>WorkBridge</strong> (freelance matching with WebSockets), <strong>DDU Focus Community</strong> (campus developer portal), and dynamic ordering systems.
                         </p>
                         <p>
-                          I enjoy working across the stack — designing elegant React frontends, crafting responsive Tailwind layouts, and architecting efficient REST APIs and databases.
+                          I specialize in building modular React/Next.js frontends styled with Tailwind CSS, backed by performant Node.js/Express APIs, MongoDB, and relational SQL databases. I am deeply committed to clean code, responsive UX, and continuous learning.
                         </p>
                       </motion.div>
                     )}

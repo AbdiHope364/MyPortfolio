@@ -36,17 +36,17 @@ const Experience = () => {
     },
     {
       type: 'education',
-      title: 'B.Sc. in Computer Science / Software Studies',
+      title: 'B.Sc. in Software Engineering (4th Year / Senior)',
       organization: 'Dire Dawa University (DDU)',
       period: '2021 - Present',
       location: 'Dire Dawa, Ethiopia',
-      description: 'Comprehensive study of computer systems, software design, algorithms, and web engineering.',
+      description: 'Rigorous 5-year/4th-year engineering curriculum covering advanced software architecture, systems programming, algorithms, and full-stack web systems.',
       highlights: [
-        'Deep focus on Object-Oriented Programming (Java, C++), Data Structures, and Database Management Systems (SQL & NoSQL).',
-        'Academic projects on distributed systems, networking protocols, and modern web application development.',
-        'Active participant in university tech clubs and coding competitions.'
+        'Advanced coursework in Software Architecture, Distributed Systems, OOP (Java & C++), and Database Design (SQL/NoSQL).',
+        'Built real-world university community web platforms and full-stack capstone projects.',
+        'Core member and mentor in university software clubs and peer programming workshops.'
       ],
-      tech: ['Java', 'C++', 'Data Structures', 'Algorithms', 'DBMS', 'Software Engineering']
+      tech: ['Software Engineering', 'System Architecture', 'Java', 'C++', 'Data Structures', 'Algorithms', 'DBMS']
     },
     {
       type: 'award',

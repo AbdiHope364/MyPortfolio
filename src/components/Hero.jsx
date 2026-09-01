@@ -13,10 +13,10 @@ const Hero = () => {
   const [timeString, setTimeString] = useState('');
 
   const roles = [
-    'Full-Stack Developer',
+    '4th Year Software Engineering Student',
+    'Full-Stack Web Developer',
     'React & Next.js Specialist',
-    'Node.js & API Architect',
-    'UI/UX & Frontend Engineer',
+    'Node.js & Backend Architect',
     'Creative Problem Solver'
   ];
 
@@ -72,17 +72,17 @@ const Hero = () => {
   };
 
   const stats = [
+    { label: 'Academic Standing', value: '4th Year', icon: '🎓' },
     { label: 'Completed Projects', value: '5+', icon: '🚀' },
     { label: 'Technologies', value: '12+', icon: '⚡' },
-    { label: 'Years Experience', value: '2+', icon: '💻' },
-    { label: 'Client Satisfaction', value: '100%', icon: '⭐' },
+    { label: 'Client / Code Rating', value: '100%', icon: '⭐' },
   ];
 
   const floatingBadges = [
-    { name: 'React.js', color: 'from-cyan-500 to-blue-600', pos: 'top-2 -left-4 sm:-left-6' },
-    { name: 'Node.js', color: 'from-emerald-500 to-green-600', pos: 'top-10 -right-4 sm:-right-6' },
-    { name: 'MongoDB', color: 'from-green-500 to-emerald-700', pos: 'bottom-8 -left-4 sm:-left-6' },
-    { name: 'Tailwind', color: 'from-sky-500 to-indigo-600', pos: 'bottom-2 -right-4 sm:-right-6' },
+    { name: 'DDU SE 4th Year', color: 'from-blue-600 to-indigo-600', pos: 'top-2 -left-4 sm:-left-6' },
+    { name: 'Full-Stack Dev', color: 'from-emerald-500 to-green-600', pos: 'top-10 -right-4 sm:-right-6' },
+    { name: 'React & Node', color: 'from-cyan-500 to-blue-600', pos: 'bottom-8 -left-4 sm:-left-6' },
+    { name: 'MongoDB & SQL', color: 'from-sky-500 to-indigo-600', pos: 'bottom-2 -right-4 sm:-right-6' },
   ];
 
   return (
@@ -100,11 +100,11 @@ const Hero = () => {
             transition={{ duration: 0.6 }}
             className="flex-1 text-center lg:text-left space-y-5"
           >
-            {/* Live Status & Timezone Pill */}
+            {/* Live Status & University Pill */}
             <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Available for New Projects
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 text-xs font-semibold shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                4th Year Software Engineering Student @ DDU
               </span>
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 dark:bg-gray-800/80 border border-slate-200 dark:border-gray-700 text-slate-600 dark:text-gray-300 text-xs font-medium">
                 <span>📍 Dire Dawa (EAT)</span>
@@ -118,7 +118,7 @@ const Hero = () => {
                 Hi, I'm <span className="gradient-text">Abdi Abiot</span>
               </h1>
               <div className="h-10 sm:h-12 mt-2 flex items-center justify-center lg:justify-start">
-                <span className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-700 dark:text-slate-200">
+                <span className="text-lg sm:text-2xl lg:text-3xl font-bold text-slate-700 dark:text-slate-200">
                   I'm a{' '}
                   <span className="text-blue-600 dark:text-blue-400 border-b-2 border-blue-500 pb-0.5">
                     {displayText}
@@ -130,7 +130,7 @@ const Hero = () => {
 
             {/* Engaging Subtitle */}
             <p className="text-slate-600 dark:text-gray-300 text-sm sm:text-base md:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              Specialized in crafting modern, high-performance web applications with React, Next.js, Node.js, and MongoDB. Transforming complex requirements into clean, user-centric software.
+              4th-year Software Engineering student at <strong>Dire Dawa University</strong> and a passionate <strong>Full-Stack Developer</strong> building modern, high-performance web applications with React, Next.js, Node.js, Express, and MongoDB.
             </p>
 
             {/* Interactive CTA Buttons */}

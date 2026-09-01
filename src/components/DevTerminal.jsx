@@ -46,9 +46,9 @@ const DevTerminal = () => {
       case 'about':
         newHistory.push({
           type: 'output',
-          text: `Abdi Abiot - Full-Stack & Frontend Developer
+          text: `Abdi Abiot - 4th Year Software Engineering Student @ Dire Dawa University (DDU) & Full-Stack Developer.
 Based in Dire Dawa, Ethiopia.
-Passionate about building highly responsive, accessible, and high-performance web applications using React, Next.js, Node.js, Express, MongoDB, and Tailwind CSS.`
+Passionate about building highly responsive, scalable, and high-performance web applications using React, Next.js, Node.js, Express, MongoDB, and Tailwind CSS.`
         });
         break;
       case 'projects':
@@ -76,8 +76,8 @@ Passionate about building highly responsive, accessible, and high-performance we
         newHistory.push({
           type: 'output',
           text: `🎓 Education:
-• Dire Dawa University (DDU) - Computer Science & Software Engineering studies
-• Focus: Data Structures, Web Systems, OOP, Database Architectures`
+• Dire Dawa University (DDU) - B.Sc. in Software Engineering (4th Year / Senior)
+• Focus: Software Architecture, Distributed Systems, Algorithms, Full-Stack Web Development, DBMS`
         });
         break;
       case 'contact':

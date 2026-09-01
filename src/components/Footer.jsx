@@ -89,7 +89,7 @@ const Footer = () => {
               </div>
               <div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">Abdi Abiot</h3>
-                <p className="text-slate-500 dark:text-gray-400 text-xs">Full-Stack & Frontend Dev</p>
+                <p className="text-slate-500 dark:text-gray-400 text-xs">4th Year SE @ DDU • Full-Stack Dev</p>
               </div>
             </div>
             
