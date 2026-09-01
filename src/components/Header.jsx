@@ -465,26 +465,12 @@ const Header = () => {
                 stiffness: 350, 
                 damping: 25
               }}
-              className="md:hidden absolute top-full right-3 sm:right-6 w-56 sm:w-64 mt-2 rounded-2xl shadow-2xl backdrop-blur-xl bg-white/95 dark:bg-gray-950/95 border border-slate-200 dark:border-gray-800 overflow-hidden origin-top-right z-50"
+              className="md:hidden absolute top-full right-2 sm:right-4 w-52 sm:w-60 mt-1.5 rounded-2xl shadow-2xl backdrop-blur-xl bg-white/95 dark:bg-gray-950/95 border border-slate-200 dark:border-gray-800 overflow-hidden origin-top-right z-50"
               style={{
                 boxShadow: "0 20px 60px rgba(0, 0, 0, 0.15)"
               }}
             >
-              {/* Decorative elements */}
-              <motion.div
-                className="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-full -translate-x-1/2 -translate-y-1/2"
-                animate={{
-                  x: [0, 100, 0],
-                  y: [0, 50, 0]
-                }}
-                transition={{
-                  duration: 10,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-              />
-              
-              <div className="relative p-3 space-y-1 z-10">
+              <div className="relative p-2.5 space-y-1 z-10">
                 {navItems.map((item, index) => {
                   const isActive = activeSection === item.href.substring(1);
                   return (
@@ -492,115 +478,45 @@ const Header = () => {
                       key={item.name}
                       href={item.href}
                       onClick={(e) => handleNavClick(item.href, e)}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ 
-                        delay: index * 0.1,
+                        delay: index * 0.05,
                         type: "spring",
                         stiffness: 200,
                         damping: 20
                       }}
-                      whileHover={{ x: 10 }}
                       whileTap={{ scale: 0.98 }}
-                      className={`relative flex items-center gap-3 px-4 py-3 rounded-xl transition-all group ${
+                      className={`relative flex items-center justify-end gap-2.5 px-3.5 py-2.5 rounded-xl transition-all text-right group ${
                         isActive
                           ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold shadow-sm'
                           : 'text-slate-700 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-gray-800'
                       }`}
                     >
-                      {/* Animated icon */}
-                      <motion.span 
-                        className="text-sm"
-                        whileHover={{ rotate: 15, scale: 1.2 }}
-                        transition={{ type: "spring", stiffness: 300 }}
-                      >
-                        {item.icon}
-                      </motion.span>
-                      
-                      <span className="font-medium">{item.name}</span>
-                      
-                      {/* Animated chevron for active item */}
-                      {isActive && (
-                        <>
-                          <motion.div
-                            layoutId="mobileActiveIndicator"
-                            className="ml-auto w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500"
-                            initial={false}
-                            animate={{
-                              scale: [1, 1.5, 1]
-                            }}
-                            transition={{
-                              duration: 2,
-                              repeat: Infinity,
-                              ease: "easeInOut"
-                            }}
-                          />
-                          <motion.div
-                            className="absolute -right-2 text-blue-500"
-                            animate={{
-                              x: [0, 5, 0]
-                            }}
-                            transition={{
-                              duration: 1.5,
-                              repeat: Infinity,
-                              ease: "easeInOut"
-                            }}
-                          >
-                            <FiChevronDown className="rotate-90" />
-                          </motion.div>
-                        </>
-                      )}
-                      
-                      {/* Slide-in underline on hover */}
-                      <motion.div
-                        className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500"
-                        initial={false}
-                        whileHover={{ width: "100%" }}
-                        transition={{ duration: 0.3 }}
-                      />
+                      <span className="font-semibold text-xs sm:text-sm">{item.name}</span>
+                      <span className="text-sm shrink-0">{item.icon}</span>
                     </motion.a>
                   );
                 })}
                 
                 {/* Social Links in Mobile Menu */}
                 <motion.div 
-                  className="pt-4 border-t border-gray-200/20 dark:border-gray-700/20"
+                  className="pt-2 mt-1 border-t border-slate-200/80 dark:border-gray-800"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5 }}
+                  transition={{ delay: 0.2 }}
                 >
-                  <div className="flex justify-center space-x-4">
+                  <div className="flex justify-end gap-2 pr-1">
                     {socialLinks.map((link, index) => (
-                      <motion.a
+                      <a
                         key={index}
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ 
-                          delay: 0.6 + index * 0.1,
-                          type: "spring",
-                          stiffness: 200,
-                          damping: 15
-                        }}
-                        whileHover={{ 
-                          scale: 1.2,
-                          rotate: 15,
-                          transition: { type: "spring", stiffness: 400 }
-                        }}
-                        whileTap={{ scale: 0.9 }}
-                        className="relative w-12 h-12 rounded-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 text-gray-700 dark:text-gray-300 shadow-md group"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-100 dark:bg-gray-800 text-slate-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-white transition-colors"
                       >
                         {link.icon}
-                        
-                        {/* Glow effect */}
-                        <motion.div
-                          className="absolute inset-0 rounded-full bg-blue-500 opacity-0 group-hover:opacity-20"
-                          whileHover={{ scale: 1.5 }}
-                          transition={{ duration: 0.3 }}
-                        />
-                      </motion.a>
+                      </a>
                     ))}
                   </div>
                 </motion.div>
