@@ -453,20 +453,19 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Mobile Menu with enhanced animations */}
+        {/* Mobile Menu with enhanced animations positioned on most right side */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              initial={{ opacity: 0, y: -10, scale: 0.92 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              exit={{ opacity: 0, y: -10, scale: 0.92 }}
               transition={{ 
                 type: "spring", 
-                stiffness: 300, 
-                damping: 25,
-                mass: 0.8 
+                stiffness: 350, 
+                damping: 25
               }}
-              className="md:hidden absolute top-full left-3 right-3 sm:left-4 sm:right-4 mt-2 rounded-2xl shadow-2xl backdrop-blur-xl bg-white/95 dark:bg-gray-950/95 border border-slate-200 dark:border-gray-800 overflow-hidden"
+              className="md:hidden absolute top-full right-3 sm:right-6 w-56 sm:w-64 mt-2 rounded-2xl shadow-2xl backdrop-blur-xl bg-white/95 dark:bg-gray-950/95 border border-slate-200 dark:border-gray-800 overflow-hidden origin-top-right z-50"
               style={{
                 boxShadow: "0 20px 60px rgba(0, 0, 0, 0.15)"
               }}
