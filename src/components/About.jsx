@@ -1,99 +1,151 @@
 import { motion } from 'framer-motion';
-import { FiUser, FiAward, FiBookOpen, FiCode, FiCheckCircle, FiChevronRight, FiMapPin, FiLayers } from 'react-icons/fi';
+import { 
+  FiUser, FiAward, FiBookOpen, FiCode, FiCheckCircle, 
+  FiShield, FiTrendingUp, FiMessageCircle, FiFileText, FiArrowRight
+} from 'react-icons/fi';
 
 const About = () => {
-  const highlights = [
+  const whyWorkWithMe = [
     {
-      icon: <FiBookOpen className="text-blue-500" />,
-      title: 'Dire Dawa University (DDU)',
-      subtitle: '4th Year Software Engineering',
-      desc: 'Deep focus on software architecture, algorithms, OOP, and full-stack systems.'
+      icon: <FiCode className="text-blue-500" />,
+      title: 'Clean & Scalable Architecture',
+      desc: 'Modular React/Next.js frontends and clean Node.js backends built with industry best practices and thorough documentation.'
     },
     {
-      icon: <FiCode className="text-emerald-500" />,
-      title: 'Full-Stack Developer',
-      subtitle: 'React, Node.js & Databases',
-      desc: 'Building responsive web platforms with modern state management and clean REST APIs.'
+      icon: <FiTrendingUp className="text-emerald-500" />,
+      title: 'Business & Conversion Focused',
+      desc: 'I do not just write code — I build digital products designed to increase client engagement, speed up workflows, and drive revenue.'
     },
     {
-      icon: <FiAward className="text-purple-500" />,
-      title: 'Real-World Production Apps',
-      subtitle: '5+ Shipped Applications',
-      desc: 'Created WorkBridge, DDU Focus Community, Smart Restaurant Ordering, and more.'
+      icon: <FiMessageCircle className="text-purple-500" />,
+      title: 'Transparent Communication',
+      desc: 'Fast responses via WhatsApp, Telegram, or Email with clear sprint demos and progress updates at every development stage.'
+    },
+    {
+      icon: <FiShield className="text-amber-500" />,
+      title: 'End-to-End Ownership',
+      desc: 'From initial UI/UX planning and database schema design to automated cloud deployment and post-launch maintenance.'
     },
   ];
 
   return (
-    <section id="about" className="py-10 md:py-16 px-4 sm:px-6 md:px-8">
-      <div className="max-w-5xl mx-auto">
-        {/* Section Heading */}
-        <div className="text-center mb-8">
+    <section id="about" className="py-12 md:py-20 px-4 sm:px-6 md:px-8 relative">
+      <div className="max-w-6xl mx-auto space-y-12">
+        {/* Section Header */}
+        <div className="text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/50 text-blue-600 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-2">
-            Profile Overview
+            Professional Profile
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            About Me
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            About Me & Working Philosophy
           </h2>
-          <p className="text-slate-600 dark:text-gray-400 max-w-xl mx-auto text-xs sm:text-sm mt-1.5">
-            4th-year Software Engineering student and full-stack engineer passionate about crafting high-impact digital solutions.
+          <p className="text-slate-600 dark:text-gray-400 text-xs sm:text-base max-w-xl mx-auto mt-2">
+            Combining rigorous software engineering principles with modern freelance agility to build top-tier digital products.
           </p>
         </div>
 
-        {/* 2-Column Clean Card Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* Left Column: Background & Bio */}
-          <div className="glass-effect rounded-2xl p-5 sm:p-6 space-y-3.5 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-sm font-bold">
+        {/* Bio & Background Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left Bio Card (7 cols) */}
+          <div className="lg:col-span-7 glass-effect rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg font-bold">
                   <FiUser />
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                  Academic & Technical Background
-                </h3>
+                <div>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    Abdi Abiot — Full-Stack Engineer
+                  </h3>
+                  <span className="text-xs text-blue-600 dark:text-blue-400 font-semibold">
+                    4th-Year Software Engineering Student @ Dire Dawa University
+                  </span>
+                </div>
               </div>
 
-              <p className="text-slate-600 dark:text-gray-300 text-xs sm:text-sm leading-relaxed mb-3">
-                I am a <strong>4th-year Software Engineering student at Dire Dawa University (DDU)</strong> with 2+ years of hands-on experience developing web applications.
+              <p className="text-slate-600 dark:text-gray-300 text-xs sm:text-sm leading-relaxed">
+                I am a dedicated full-stack web developer and software engineering senior at Dire Dawa University (DDU). Over the past 2+ years, I have engineered and deployed full-stack web applications across e-commerce, agriculture marketplaces, real-time messaging, and student platforms.
               </p>
 
               <p className="text-slate-600 dark:text-gray-300 text-xs sm:text-sm leading-relaxed">
-                My passion lies in bridging clean architecture with delightful user experiences — from building community platforms like <strong>DDU Focus</strong> and freelance marketplaces like <strong>WorkBridge</strong> to high-converting interactive web apps.
+                My approach blends strong computer science fundamentals (algorithms, relational databases, distributed systems) with modern developer velocity using <strong>React, Next.js, TypeScript, Node.js, Express, PostgreSQL, and MongoDB</strong>.
               </p>
             </div>
 
-            <div className="pt-3 border-t border-slate-200/80 dark:border-gray-800 flex flex-wrap gap-2 text-xs">
-              <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-gray-800 text-slate-700 dark:text-gray-300 font-medium">
-                📍 Dire Dawa, Ethiopia
-              </span>
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold">
-                🟢 Open for Remote & Onsite Roles
-              </span>
+            <div className="pt-4 border-t border-slate-200/80 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2 text-slate-700 dark:text-gray-300">
+                <span>📍 Dire Dawa, Ethiopia</span>
+                <span>•</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold">🟢 Remote Friendly</span>
+              </div>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-1.5 font-bold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                <span>Let's collaborate on your project</span>
+                <FiArrowRight />
+              </a>
             </div>
           </div>
 
-          {/* Right Column: 3 Key Pillar Cards */}
-          <div className="space-y-3">
-            {highlights.map((item, index) => (
+          {/* Right Highlights (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+            <div className="glass-effect rounded-2xl p-5 space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+                <FiBookOpen />
+                <span>Academic Rigor</span>
+              </div>
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                B.Sc. in Software Engineering (Senior)
+              </h4>
+              <p className="text-xs text-slate-500 dark:text-gray-400 leading-relaxed">
+                Advanced studies in Software Architecture, Distributed Systems, Database Management Systems, and Object-Oriented Engineering at DDU.
+              </p>
+            </div>
+
+            <div className="glass-effect rounded-2xl p-5 space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                <FiAward />
+                <span>Production Portfolio</span>
+              </div>
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                5+ Production Web Applications
+              </h4>
+              <p className="text-xs text-slate-500 dark:text-gray-400 leading-relaxed">
+                Created AxumMarket, WorkBridge, DDU Focus Community, Smart Restaurant Ordering, and Provably Fair Draw engines with public codebases.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Why Work With Me Section */}
+        <div>
+          <div className="text-center mb-8">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              Why Work With Me?
+            </h3>
+            <p className="text-slate-500 dark:text-gray-400 text-xs sm:text-sm mt-1">
+              What sets my freelance engineering services apart
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {whyWorkWithMe.map((item, idx) => (
               <div
-                key={index}
-                className="glass-effect rounded-2xl p-4 sm:p-4.5 transition-all hover:border-blue-400/40 dark:hover:border-blue-500/30"
+                key={idx}
+                className="glass-effect rounded-2xl p-5 transition-all hover:border-blue-400/40 dark:hover:border-blue-500/30 flex flex-col justify-between"
               >
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-gray-800 flex items-center justify-center text-base shrink-0">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-gray-800/80 flex items-center justify-center text-xl mb-3">
                     {item.icon}
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                      {item.title}
-                    </h4>
-                    <div className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 mb-0.5">
-                      {item.subtitle}
-                    </div>
-                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-gray-400 leading-normal">
-                      {item.desc}
-                    </p>
-                  </div>
+                  <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-2">
+                    {item.title}
+                  </h4>
+                  <p className="text-slate-600 dark:text-gray-400 text-xs leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               </div>
             ))}
