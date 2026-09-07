@@ -1,8 +1,11 @@
 import Header from './components/Header';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
+import TechStrip from './components/TechStrip';
+import Services from './components/Services';
 import Projects from './components/Projects';
+import Skills from './components/Skills';
+import About from './components/About';
+import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import './styles/globals.css';
@@ -16,9 +19,12 @@ function App() {
       <Header />
       <main className="overflow-x-hidden">
         <Hero />
-        <About />
-        <Skills />
+        <TechStrip />
+        <Services />
         <Projects />
+        <Skills />
+        <About />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />
