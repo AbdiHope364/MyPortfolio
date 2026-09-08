@@ -79,13 +79,24 @@ const About = () => {
                 <span className="text-emerald-600 dark:text-emerald-400 font-bold">🟢 Remote Friendly</span>
               </div>
 
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-1.5 font-bold text-blue-600 dark:text-blue-400 hover:underline"
-              >
-                <span>Let's collaborate on your project</span>
-                <FiArrowRight />
-              </a>
+              <div className="flex items-center gap-2">
+                <a
+                  href="/Abdi_Abiot_FullStack_Resume.pdf"
+                  download="Abdi_Abiot_FullStack_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-slate-800 dark:text-white font-bold text-xs border border-slate-200/80 dark:border-gray-700 transition-all shadow-sm"
+                >
+                  <FiFileText className="text-blue-500" />
+                  <span>Download CV</span>
+                </a>
+
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  <span>Let's collaborate</span>
+                  <FiArrowRight />
+                </a>
+              </div>
             </div>
           </div>
 

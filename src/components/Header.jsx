@@ -166,6 +166,16 @@ const Header = () => {
             </AnimatePresence>
           </button>
 
+          {/* Resume / CV Link */}
+          <a
+            href="/Abdi_Abiot_FullStack_Resume.pdf"
+            download="Abdi_Abiot_FullStack_Resume.pdf"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-slate-800 dark:text-gray-200 text-xs font-bold border border-slate-200/80 dark:border-gray-700 transition-all"
+            title="Download Full CV / Resume PDF"
+          >
+            <span>CV</span>
+          </a>
+
           {/* Primary CTA: Hire Me */}
           <a
             href="#contact"
