@@ -11,7 +11,7 @@ const Contact = () => {
     name: '',
     email: '',
     serviceType: 'Full-Stack Web App',
-    budget: '$500 - $1.5k',
+    budget: '50k - 100k',
     timeline: '1-2 Weeks',
     message: '',
   });
@@ -29,10 +29,10 @@ const Contact = () => {
   ];
 
   const budgetOptions = [
-    '< $500',
-    '$500 - $1.5k',
-    '$1.5k - $3k',
-    '$3k+'
+    '< 100k',
+    '50k - 150k',
+    '150k - 200k',
+    '200k+'
   ];
 
   const contactInfo = [

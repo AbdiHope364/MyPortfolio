@@ -66,19 +66,19 @@ const Hero = () => {
   ];
 
   return (
-    <section id="home" className="min-h-[90vh] flex items-center justify-center pt-24 pb-12 px-4 sm:px-6 md:px-8 relative overflow-hidden">
+    <section id="home" className="min-h-[90vh] flex items-center justify-center pt-28 sm:pt-32 md:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 md:px-8 relative overflow-hidden">
       {/* Ambient background glows */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/10 dark:bg-blue-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute bottom-10 right-10 w-80 h-80 bg-purple-500/10 dark:bg-purple-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto w-full">
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-12">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-14">
           {/* Left Column: Freelance Value Proposition */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="flex-1 text-center lg:text-left space-y-5"
+            className="flex-1 text-center lg:text-left space-y-5 mt-2 lg:mt-0"
           >
             {/* Live Availability Status */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold shadow-sm">
@@ -192,14 +192,14 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7 }}
-            className="flex-1 flex justify-center lg:justify-end relative"
+            className="flex-1 flex justify-center lg:justify-end relative mt-6 sm:mt-8 lg:mt-0"
           >
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-88 md:h-88">
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96">
               {/* Outer Glowing Gradient Pulse */}
               <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 blur-2xl opacity-40 animate-pulse -z-10" />
 
               {/* Avatar Frame with Gradient Ring */}
-              <div className="w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-blue-500 via-indigo-500 to-purple-500 shadow-2xl overflow-hidden">
+              <div className="w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-blue-500 via-indigo-500 to-purple-500 shadow-2xl overflow-hidden aspect-square">
                 <img
                   src="/Hope.jpg"
                   alt="Abdi Abiot"

@@ -5,7 +5,7 @@ import { FiStar, FiCheckCircle, FiMessageSquare, FiTrendingUp } from 'react-icon
 const Testimonials = () => {
   const testimonials = [
     {
-      name: 'Yared Tesfaye',
+      name: 'Robera Wakjira',
       role: 'Project Lead & Senior Developer',
       company: 'Tech Innovators Guild',
       project: 'WorkBridge Platform',
@@ -15,7 +15,7 @@ const Testimonials = () => {
       date: '2024'
     },
     {
-      name: 'Helen Bekele',
+      name: 'Hawi Bekele',
       role: 'Product Manager',
       company: 'AgriTech Solutions',
       project: 'AxumMarket Marketplace',
@@ -25,7 +25,7 @@ const Testimonials = () => {
       date: '2024'
     },
     {
-      name: 'Dawit Alemayehu',
+      name: 'Eyobed Abraham',
       role: 'Student Tech Lead',
       company: 'Dire Dawa University Dev Club',
       project: 'DDU Focus Community',
