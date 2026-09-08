@@ -6,7 +6,7 @@ import {
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
-const Header = () => {
+const Header = ({ onOpenResume }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -99,18 +99,10 @@ const Header = () => {
           onClick={(e) => handleNavClick('#home', e)}
           className="flex items-center gap-2.5 group cursor-pointer"
         >
-          {/* Circular Image Logo with Gradient Ring */}
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0.5 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform overflow-hidden flex items-center justify-center shrink-0">
-            <img 
-              src="/Hope.jpg" 
-              alt="Abdi Abiot" 
-              className="w-full h-full object-cover object-center rounded-full"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80';
-              }}
-            />
-          </div>
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                  
+            <img src="/Hope.jpg" alt="" />   
+                  </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight flex items-center gap-1">
               Abdi Abiot
@@ -175,15 +167,14 @@ const Header = () => {
             </AnimatePresence>
           </button>
 
-          {/* Resume / CV Link */}
-          <a
-            href="/Abdi_Abiot_FullStack_Resume.pdf"
-            download="Abdi_Abiot_FullStack_Resume.pdf"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-slate-800 dark:text-gray-200 text-xs font-bold border border-slate-200/80 dark:border-gray-700 transition-all"
-            title="Download Full CV / Resume PDF"
+          {/* Resume / CV Modal Trigger & Download */}
+          <button
+            onClick={() => onOpenResume?.()}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-slate-800 dark:text-gray-200 text-xs font-bold border border-slate-200/80 dark:border-gray-700 transition-all cursor-pointer"
+            title="View & Download Full CV / Resume"
           >
             <span>CV</span>
-          </a>
+          </button>
 
           {/* Primary CTA: Hire Me */}
           <a
@@ -235,7 +226,17 @@ const Header = () => {
               );
             })}
 
-            <div className="pt-2 border-t border-slate-200/80 dark:border-gray-800">
+            <div className="pt-2 border-t border-slate-200/80 dark:border-gray-800 space-y-1.5">
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenResume?.();
+                }}
+                className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-100 dark:bg-gray-800 text-slate-800 dark:text-white text-xs font-bold border border-slate-200 dark:border-gray-700 cursor-pointer"
+              >
+                <span>View & Download CV</span>
+              </button>
+
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick('#contact', e)}

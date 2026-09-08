@@ -4,7 +4,7 @@ import {
   FiShield, FiTrendingUp, FiMessageCircle, FiFileText, FiArrowRight
 } from 'react-icons/fi';
 
-const About = () => {
+const About = ({ onOpenResume }) => {
   const whyWorkWithMe = [
     {
       icon: <FiCode className="text-blue-500" />,
@@ -80,14 +80,13 @@ const About = () => {
               </div>
 
               <div className="flex items-center gap-2">
-                <a
-                  href="/Abdi_Abiot_FullStack_Resume.pdf"
-                  download="Abdi_Abiot_FullStack_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-slate-800 dark:text-white font-bold text-xs border border-slate-200/80 dark:border-gray-700 transition-all shadow-sm"
+                <button
+                  onClick={() => onOpenResume?.()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-slate-800 dark:text-white font-bold text-xs border border-slate-200/80 dark:border-gray-700 transition-all shadow-sm cursor-pointer"
                 >
                   <FiFileText className="text-blue-500" />
-                  <span>Download CV</span>
-                </a>
+                  <span>View Full CV / Résumé</span>
+                </button>
 
                 <a
                   href="#contact"
