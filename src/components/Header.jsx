@@ -99,9 +99,18 @@ const Header = () => {
           onClick={(e) => handleNavClick('#home', e)}
           className="flex items-center gap-2.5 group cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
-                  
-            <img src="/Hope.jpg" alt="" />         </div>
+          {/* Circular Image Logo with Gradient Ring */}
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0.5 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform overflow-hidden flex items-center justify-center shrink-0">
+            <img 
+              src="/Hope.jpg" 
+              alt="Abdi Abiot" 
+              className="w-full h-full object-cover object-center rounded-full"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80';
+              }}
+            />
+          </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight flex items-center gap-1">
               Abdi Abiot
